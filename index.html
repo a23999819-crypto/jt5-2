@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d43"><meta name="description" content="江西赣州 JT5-2 双室锯齿波跳汰机。看剖面学分层，练开停机和单变量调试，查故障，现场看动画考试。">
+<title>JT5-2 跳汰机实训室 · 江西赣州</title>
+<style>*{box-sizing:border-box}html{font-size:16px;--ink:#112f44;--muted:#526b7d;--bg:#f2f6f9;--rule:#dbe5ed;--a:#007b80;--deep:#006169;--t:#e2f5f4;--red:#aa3726;--orange:#ec7620;--navy:#102d43}
+body{background:var(--bg);margin:0;color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+button,input,select{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px;font-weight:600;background:#fff;border:1px solid #cad9e3;border-radius:9px;min-height:44px;padding:8px 15px;line-height:1.4;transition:background .13s,color .13s,border-color .13s}button:disabled{cursor:default;opacity:.5}button:hover:not(:disabled){background:#e2eef2;border-color:#93b4c6}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ef9b38;outline-offset:3px}
+svg{flex-shrink:0;display:inline-block;vertical-align:middle}a{color:#006c8d;text-underline-offset:3px}p,h1,h2,h3,h4{margin:0}p{margin-bottom:9px}p:last-child{margin-bottom:0}h1{font-size:clamp(1.65rem,2.25vw,2.1rem);line-height:1.25;letter-spacing:-.02em}h2{font-size:1.25rem;line-height:1.4}h3{font-size:1.1rem;line-height:1.42}small,.small{font-size:.9rem;color:var(--muted);font-weight:400}.sub{color:var(--muted);margin-top:6px}.wrap{width:min(1360px,93%);margin:auto}
+header{background:var(--navy);color:white}.head,.brand,nav,.bar,.row,.tools,.legend,.play,.tabs,.chapter,.meter,.sectiontitle,.title,#safe,footer{display:flex;align-items:center}.head{min-height:76px;justify-content:space-between;gap:24px}.brand{font-size:1.31rem;font-weight:750;gap:11px;white-space:nowrap}.head nav{gap:10px;align-self:stretch}
+nav button,#safe{background:none;color:#ccdae6;border:0;white-space:nowrap}nav button{font-size:1.03rem;border-radius:0;position:relative;padding:0 clamp(10px,1.35vw,25px);height:100%}nav button.active{color:#83f0e9;background:#154256}nav button.active:after{content:'';position:absolute;bottom:0;left:15%;right:15%;height:4px;background:#56dcd2;border-radius:3px 3px 0 0}.head button:hover:not(:disabled){background:#244a5e;color:white}#safe{font-size:.95rem;color:#ffe3bc;border:1px solid #526579;min-height:40px;padding:7px 12px}
+.title{margin:28px 0 21px;justify-content:space-between;gap:12px}.title b{color:var(--a)}.title .place{display:inline-block;color:var(--muted);font-size:1rem;vertical-align:middle;margin-left:14px;font-weight:500;letter-spacing:0}.title .sub{font-size:1.02rem}.row,.tools{gap:10px;flex-wrap:wrap}.bar,.sectiontitle,footer{justify-content:space-between;gap:10px}.primary,.primary:hover:not(:disabled),.playBtn,.playBtn:hover:not(:disabled){border-color:var(--deep);background:var(--a);color:white}.primary:hover:not(:disabled),.playBtn:hover:not(:disabled){background:var(--deep)}.primary{padding:11px 22px;min-height:48px}.plain,.close{border:none;background:none;color:var(--a);padding:5px 9px;min-height:38px}.close{min-width:40px;color:var(--muted);font-size:1.2rem}.danger{color:var(--red)}.dangerBg{background:#fff0eb;color:#9a311e;border-color:#f6d2c6}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(338px,1fr);gap:22px;align-items:start}.panel,.player,dialog{background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:0 4px 15px #16395006;min-width:0}.panel{padding:22px 24px}.player{overflow:hidden}.playerTop{padding:13px 20px;min-height:69px;background:#fbfdfe;border-bottom:1px solid var(--rule)}.playerTop h3{display:flex;gap:8px;align-items:center}.playerTop svg{color:var(--a)}.tabs{border:1px solid var(--rule);border-radius:9px;background:#edf3f7;padding:3px;gap:3px}.tabs button{background:none;border:none;border-radius:6px;color:#486377;padding:6px 15px;font-size:.94rem;min-height:34px}.tabs button.active,.tabs button.active:hover{background:#fff;color:var(--a);box-shadow:0 1px 4px #48749130}.scene{background-color:#edf7fb;background-image:linear-gradient(90deg,#75a9c114 1px,transparent 1px),linear-gradient(#75a9c114 1px,transparent 1px),radial-gradient(ellipse at 50% 43%,#ffffff,#f1f9fc 55%,#e5f1f6);background-size:26px 26px,26px 26px,100% 100%;padding:16px 14px 4px;position:relative}
+canvas{display:block;aspect-ratio:900/456;width:100%;height:auto}.legend{gap:18px;justify-content:center;font-size:.9rem;flex-wrap:wrap;color:#365568;padding:9px 2px 12px}.legend span,.badge,.ico{display:inline-flex;align-items:center;gap:7px}.legend i{width:14px;height:14px;background:radial-gradient(circle at 30% 20%,#675977,#181520 60%);border-radius:50%}.legend i.gold{background:linear-gradient(40deg,#ffc712 51%,#fff 52%);border:2px solid #d7a621;transform:rotate(30deg);border-radius:4px}.legend i.rock{background:#708396;border:2px solid #34495a}.legend i.water{border-radius:50% 50% 50% 0;background:#009ed7;transform:rotate(135deg);width:12px;height:12px}
+.play{padding:13px 19px;gap:10px;border-top:1px solid var(--rule);min-height:71px}.play button{min-height:40px;font-size:.94rem}.play .playBtn{min-width:92px}.play .plain{font-weight:500;color:#35536b}#phase{display:flex;align-items:center;gap:6px;color:#1763a4;font-weight:600;font-size:.98rem}#phase:before{content:'';display:block;width:9px;height:9px;background:currentColor;border-radius:50%}#phase.rising{color:var(--a)}.grow{flex:1}.times{padding:6px 12px;min-width:68px}.legend+.hint,.hint{padding:11px 16px;background:#edf6fa;color:#35556c;border-radius:10px;font-size:.95rem}.aside{margin-top:14px;font-size:.93rem;color:var(--muted)}.aside strong{color:var(--ink)}
+.stepList{display:grid;gap:6px;margin:14px 0 16px}.step{display:block;text-align:left;padding:11px 13px;border:1px solid transparent;background:none}.step+.step:not(.active){border-top:1px solid #edf2f5}.step.active,.step.active:hover:not(:disabled){border-color:#9bd4d1;background:#edf9f8}.step .chapter{font-size:1.03rem;gap:11px}.num{background:#e9eff4;color:#486174;display:inline-grid;place-items:center;border-radius:50%;width:30px;height:30px;flex-shrink:0;font-family:Arial;font-size:.95rem}.active .num,.sel .num{background:var(--a);color:white}.active .chapter{color:var(--deep)}.step .detail{display:block;margin:8px 0 3px 41px;color:#26485b;font-weight:400;font-size:1rem;line-height:1.7}.step .chapter svg{margin-left:auto;color:#7793a3}.step.active .chapter svg{color:var(--a)}.badge{font-size:.9rem;font-weight:650;padding:4px 11px;color:var(--deep);background:var(--t);border-radius:7px;white-space:nowrap}.badge.warn{color:#934317;background:#fff1dd}.badge.hot{background:#fae7e2;color:#a83118}.full{width:100%}.actions{display:flex;gap:10px}.actions button{flex:1}.actions button.primary{flex:1.5}.actions button{padding:9px 12px}
+.banner{margin-top:20px;padding:16px 21px;border:1px solid #edd7b7;background:#fff9ef;border-radius:12px;color:#734015;display:flex;gap:14px;align-items:flex-start;line-height:1.6}.banner svg{color:#c36619;margin-top:2px}.banner b{color:#71340a}.banner p{margin:0}.banner.red{background:#fff0ea;border-color:#e4c2b7;color:#7d2c1b}.banner.red svg{color:var(--red)}
+footer.wrap{padding:24px 0 25px;color:#5a7384;font-size:.88rem}footer img{width:clamp(102px,9vw,142px)}footer button{margin-left:8px;font-weight:500;color:#426982!important}
+dialog{width:min(610px,95vw);max-height:90dvh;padding:0;color:var(--ink);box-shadow:0 16px 64px #112f4444}dialog::backdrop{background:#061e33a6}dialog>.bar{position:sticky;top:0;background:white;padding:12px 22px;border-bottom:1px solid var(--rule);z-index:3}#inside{padding:18px 22px 24px}#inside h3{margin:16px 0 7px}#inside h3:first-child{margin-top:0}#inside .banner{margin:10px 0}#inside ol{padding-left:23px}li{margin:9px 0}#toast{position:fixed;bottom:21px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:12px;padding:13px 22px;width:max-content;max-width:92vw;box-shadow:0 9px 34px #15334428;z-index:10}#toast:empty{display:none}
+details{margin-top:12px;border:1px solid var(--rule);background:white;border-radius:10px;padding:0 16px}summary{cursor:pointer;padding:13px 0;font-weight:650}details[open]{padding-bottom:16px}details>p,details li{color:#365369}
+.stack{display:grid;gap:14px}.control{margin:14px 0}.control button{font-size:1.32rem;line-height:1;padding:6px 10px;min-height:40px;min-width:44px}.control .meter{gap:7px;flex:1}.control label{font-weight:650;width:74px}.control .value{color:var(--a);font-size:.95rem;min-width:54px;text-align:right}.meter i{flex:1;height:9px;background:#dae5ea;border-radius:3px}.meter i.on{background:#00a29e}.meter i.excess{background:#e9873d}input,select{padding:10px 12px;border:1px solid #b6cbd7;min-height:46px;border-radius:9px;background:white;min-width:0;width:100%}select{appearance:none;padding-right:36px;background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%23234056' stroke-width='2'/%3E%3C/svg%3E") right 12px center / 17px no-repeat}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields label,form>label{display:block;color:#476579;font-size:.95rem}label input{margin-top:5px;color:var(--ink);font-size:1rem}.note{color:var(--deep);background:#ebf8f7;border-left:4px solid #119d99;padding:14px 17px;border-radius:6px}.note.warn{background:#fff5e5;color:#884309;border-color:#e69231}
+.faultGrid{display:grid;grid-template-columns:375px minmax(0,1fr);gap:22px;align-items:start}.filter{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.filter button{padding:7px 12px;min-height:39px;font-size:.96rem}.sel,.sel:hover:not(:disabled){background:var(--t);border-color:#68c0bb;color:#005a5d}.faultList{display:grid;gap:5px;max-height:540px;overflow:auto;padding-right:5px;scrollbar-width:thin}.faultList button,.answers button{justify-content:flex-start;gap:11px;text-align:left}.faultList button{border-color:transparent;padding:11px 8px;font-size:1rem}.faultList button.sel{border-color:#75c8c4}.faultList .badge{font-size:.88rem;padding:3px 7px}.faultList button svg:last-child{margin-left:auto}.facts{display:grid;grid-template-columns:max-content 1fr;column-gap:16px;row-gap:14px;margin:16px 0}.facts dt{color:var(--deep);font-weight:650}.facts dd{margin:0}.mini{width:min(100%,640px);margin:auto}.mini .playerTop{min-height:45px}.mini .legend{padding-top:6px}.mini .scene{padding:6px 4px 1px}
+.examGrid{grid-template-columns:minmax(0,1.45fr) minmax(370px,1fr)}.examHero{background:#113850;color:#fff;border:none}.examHero small,.examHero .sub{color:#c0dbeb}.rule{padding:12px 0;border-bottom:1px solid var(--rule)}.rule:last-child{border-bottom:none;padding-bottom:0}.rule h3{margin-bottom:6px}.rule b{color:#007374}.examHero .rule{border-color:#366077}.examHero h2{font-size:1.65rem}.big{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}.progress{height:8px;margin:13px 0;background:#d8e7ee;border-radius:9px;overflow:hidden}.progress i{height:100%;display:block;background:#00a199}.answers{display:grid;gap:10px;margin:16px 0}.answers button{padding:14px;font-weight:500}.answers .num{font-weight:600}.answers button.ok{background:#e5f5e8;color:#075742;border-color:#8bcdb5}.answers button.bad{background:#fff0eb;border-color:#ecb6a3}.answers button[disabled]{opacity:1}.context{color:var(--muted);font-size:.95rem;margin-top:10px}.single{max-width:810px;margin-inline:auto}.examPrompt{font-size:1.3rem;line-height:1.55}.examIndex{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}.examIndex button{padding:5px;min-width:0;min-height:39px}.examIndex .now{outline:2px solid var(--a)}.right{justify-content:flex-end}.records{display:grid;gap:10px;margin-top:14px}.records button{justify-content:space-between;text-align:left;overflow-wrap:anywhere;padding:13px}.records button small{display:block}.check{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}.check input{width:21px;height:21px;margin-top:3px;min-height:0;accent-color:var(--a);flex-shrink:0}.result{text-align:center;padding:22px 5px}.result .big{font-size:3.3rem;line-height:1.3}.result h2{overflow-wrap:anywhere}.okText{color:var(--deep);font-weight:bold}.score{font-weight:750}.wrong{color:#b64527}.hidden{display:none!important}
+@media(min-width:1460px){.step{padding-block:14px}.step .chapter{font-size:1.13rem}.step .detail{font-size:1.06rem}}
+@media(max-width:1100px){.head{gap:12px}.brand{font-size:1.17rem}nav button{padding-inline:10px;gap:5px}.head nav{gap:0}.grid{grid-template-columns:minmax(0,1.63fr) minmax(317px,1fr);gap:16px}.panel{padding:18px}.playerTop,.play{padding:10px 13px}.play{gap:6px}.legend{gap:13px}.step .detail{margin-left:0}.faultGrid{grid-template-columns:330px 1fr;gap:15px}.control label{width:65px}.title{margin:21px 0 17px}.scene{padding:12px 5px 4px}.examIndex{gap:5px}}
+@media(max-width:920px){.head{flex-wrap:wrap;gap:4px;padding-top:10px}.head nav{order:3;width:100%;min-height:51px;justify-content:space-between;align-items:stretch}.head nav button{height:auto;flex:1}.grid,.faultGrid{grid-template-columns:1fr}.wrap{width:min(96%,760px)}.faultList{max-height:295px}.step .detail{margin-left:40px}.title .place{display:none}.title .sub{font-size:.98rem}.grid{gap:14px}.brand svg{width:37px;height:37px}.panel{padding:18px 20px}.title .tabs{flex-shrink:0}}
+@media(max-width:640px){.wrap{width:94%}.title{margin:17px 0 14px;flex-wrap:wrap;gap:9px}.title h1{font-size:1.48rem}.title .sub{font-size:.93rem;margin-top:3px}.title>.tabs{width:100%}.title>.tabs button{flex:1}.title .row button,.title>button{min-height:40px;padding:7px 11px;font-size:.95rem}.head nav{min-height:51px;margin-top:3px}.head nav button{font-size:.92rem;padding:6px 2px;gap:3px}.head nav button svg{display:none}#safe{font-size:.9rem;min-height:36px}.panel,.player{border-radius:12px}.panel{padding:15px}.bar{gap:7px}.playerTop{min-height:48px;padding:8px 10px}.playerTop h3{font-size:1rem;gap:4px}.playerTop h3 svg{width:19px}.tabs button{font-size:.91rem;padding:6px 11px;min-height:34px}.play{min-height:56px;gap:5px;padding:8px 10px}.play button{font-size:.9rem;min-height:39px;padding:7px 9px;gap:4px}.play .playBtn{min-width:70px}.play .plain{font-size:0;gap:0}.play .times{min-width:56px}#phase{font-size:.9rem}.scene{padding:9px 3px 0}.legend{font-size:.84rem;gap:13px;padding-bottom:9px}.legend span{gap:5px}.legend i{width:11px;height:11px}.stepList{gap:2px;margin:8px 0 12px}.step{padding:10px}.step .detail{margin-left:0}.step .chapter{font-size:1.025rem}.banner{padding:13px;gap:9px;font-size:.96rem}.aside{margin-top:9px;font-size:.9rem}footer.wrap{font-size:.81rem}footer img{width:19vw}footer button{margin:0}.actions button{font-size:.96rem}.fields{gap:9px}.facts{gap:10px}.control .bar{gap:6px}.examPrompt{font-size:1.15rem}.examIndex{gap:4px}.examIndex button{padding:0;font-size:.91rem}.records button{font-size:.95rem}.records button small{font-size:.85rem}.single .bar{flex-wrap:wrap}.filter{gap:5px}.filter button{padding:6px 11px}.control label{width:65px}.control .value{min-width:48px}.control .meter{gap:4px}.control button{min-width:39px}#inside{padding:14px 16px 20px}dialog>.bar{padding:10px 16px}.badge{font-size:.85rem;padding:4px 7px}.headingAct{width:100%}.examGrid.examLive .aside{display:none}}
+@media(max-width:365px){.playerTop h3 svg{display:none}.tabs button{padding-inline:8px}.play{padding-inline:6px}.play button{padding-inline:6px}.play .plain{padding:4px}#phase{font-size:.81rem}.title h1{font-size:1.35rem}.head nav button{font-size:.85rem}.legend{gap:9px}.panel{padding:12px}.control .bar{gap:5px}.examIndex{grid-template-columns:repeat(5,1fr)}}
+@media print{header,footer button,button,.noPrint,dialog,.player,#toast{display:none!important}body{background:white;color:black}main.wrap{width:100%;max-width:none}.panel{border:0;box-shadow:none;padding:0}.rule,details{break-inside:avoid}.single{max-width:none}footer img{width:115px}}
+
+h1,h2,.records button div,.result{overflow-wrap:anywhere}.title>div:first-child{min-width:0}.row .badge{flex-shrink:0}@media(max-width:640px){.title .headingAct{display:none}.scene .legend{gap:12px}.title .sub{font-size:.94rem}.title{margin-top:14px}.control .value{white-space:nowrap}}</style></head>
+<body><header><div class="wrap head">
+<div class="brand"><svg viewBox="0 0 48 48" width="43" height="43" aria-hidden="true"><path d="M4 9h40L24 43Z" fill="none" stroke="#6ce3eb" stroke-width="3.8" stroke-linejoin="round"/><path d="M4 20h10l5-6 6 13 5-7h14" stroke="#fff" stroke-width="3.7" stroke-linejoin="round" fill="none"/></svg>跳汰机实训室</div>
+<nav id="nav"></nav><button id="safe" onclick="safety()">安全须知</button></div></header>
+<main class="wrap" id="root"></main>
+<footer class="wrap"><div>JT5-2 &nbsp; / &nbsp; V1.0 <button class="plain" onclick="reference()" id="refs">适用范围与资料</button></div><img alt="HK 杰浩资源" src="data:image/png;base64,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"></footer>
+<dialog id="dialog"><div class="bar"><h2 id="modalTitle"></h2><button class="close" aria-label="关闭" onclick="closeBox()">✕</button></div><div id="inside"></div></dialog><div id="toast" role="status"></div>
+<script>const faults = [
+  {
+    group:'床层', title:'整床压实，抬不起来', scene:'weak', danger:false,
+    see:'两室都只见表面水纹，矿层很少松开，入料端开始积矿。',
+    why:'给矿突然加大、筛下补水不足、床层过厚或筛孔堵塞都可能压床。',
+    act:'先减给矿，看补水表和冲次记录。仍不起床就停机隔离，查筛网和床层，别直接加大冲程。',
+    verify:'少量给矿后，整床能周期性松开、回落，积矿不再增加。'
+  },
+  {
+    group:'床层', title:'翻花太猛，床石乱跳', scene:'strong', danger:false,
+    see:'表层像开锅，颗粒互相翻混，回落时仍合不拢。',
+    why:'补水或脉动过强，也可能是床石过轻或铺得太薄。',
+    act:'对照上次稳定记录，先恢复最近改动的一项。若要动床石或机械冲程，必须停机隔离。',
+    verify:'能看清松开和回落两个阶段，尾矿样中重粒不再增加。'
+  },
+  {
+    group:'床层', title:'同一室一边跳、一边不跳', scene:'bias', danger:false,
+    see:'沿给矿方向看，同一室左、右两侧的起伏和溢流长期不对称。',
+    why:'入料偏流、局部堵筛、床石厚薄不一，或机架横向失平。',
+    act:'从安全位置看给矿是否铺满全宽。停机隔离后查分料槽、筛网、床石和机架水平，保留设计坡度。',
+    verify:'先试水再少量给矿，同一横断面不再有固定的死角。'
+  },
+  {
+    group:'床层', title:'一室正常，另一室明显变弱', scene:'weak', danger:false,
+    see:'与各室自己的稳定记录相比，只有一室失去原有起伏。',
+    why:'该室支管缺水、筛网糊堵、积矿或隔膜失效。两室原设计可能不同。',
+    act:'先查异常室的补水和排矿。发现漏浆、机械异响立即安全停机。其余问题停机隔离后排查。',
+    verify:'两室各自恢复原有节奏和排量，分别复查产品样，不强求两室一样高。'
+  },
+  {
+    group:'床层', title:'床石跑掉，局部露筛', scene:'blocked', danger:false,
+    see:'采用人工床层时，局部出现空斑，或排出物中反复出现床石。',
+    why:'床石与筛孔不匹配、筛板破损、局部水流冲穿或床石过轻。',
+    act:'停料停机并隔离。按床石出现的位置查筛孔和压框，先修损坏处，再按试验方案重铺床石。',
+    verify:'试水后无固定喷点，小负荷下床石不再持续流失。'
+  },
+  {
+    group:'水路', title:'筛下补水突然中断', scene:'low', danger:true,
+    see:'补水流量骤降或归零，床层迅速变紧，水位下落。',
+    why:'泵停、总管断水、阀门关闭或支管堵塞。',
+    act:'立即停给矿，按断水规程安全停机并报调度。禁止缺水硬开，拆管前须隔离、泄压并验证。',
+    verify:'确认供水稳定，按本机规程重新注水、无矿试运，再恢复给矿。'
+  },
+  {
+    group:'水路', title:'水压忽高忽低', scene:'low', danger:false,
+    see:'给矿没变，两室同时忽松忽紧，水压或流量表也跟着波动。',
+    why:'水源液位、泵况、共用水管其他设备用水量变化，或仪表失准。',
+    act:'记下波动时刻，让供水岗位核对总管、泵和水池。先稳水，供水不足就停料并安全停机。',
+    verify:'在其他设备正常用水时复查，支路流量和床层节奏均稳定。'
+  },
+  {
+    group:'水路', title:'总管有压力，单室水量小', scene:'blocked', danger:false,
+    see:'总压表正常，某一支路流量明显低于同工况记录。',
+    why:'局部阀位不对、过滤器积砂、支管堵塞或流量表故障。',
+    act:'核对该支路阀位和流量，别只看总压表。必要时停料停机，隔离水源、泄压验零后由维修处理。',
+    verify:'该室实际流量恢复，另一室的供水没有被挤占。'
+  },
+  {
+    group:'水路', title:'回水变浑，筛面挂泥', scene:'dirty', danger:false,
+    see:'补水样明显变浑，清洗后筛面又很快糊住。',
+    why:'回水夹带细泥，或上游洗矿、分级异常。先分清泥来自补水还是给矿。',
+    act:'在指定点分别留补水和给矿样。联系水处理或分级岗位恢复合格水料，停机隔离后再清筛。',
+    verify:'复查水样含固量、挂泥速度和尾矿细粒化验结果。'
+  },
+  {
+    group:'水路', title:'水管爆裂，接头喷射', scene:'leak', danger:true,
+    see:'有水柱喷出、软管甩动或积水正逼近电气设备。',
+    why:'管线或接头失效，可能伴随残压、甩击或触电风险。',
+    act:'立即撤离警戒并报警，从安全位置按应急规程停机，通知授权人员隔离电源和水源。严禁抓管、堵漏或涉水。',
+    verify:'维修确认泄压后处理。警戒区外试压无漏，电气检查合格后方可复机。'
+  },
+  {
+    group:'给排矿', title:'入料口堆成小山', scene:'over', danger:false,
+    see:'入料端越堆越高，后段过料少或成团向前冲。',
+    why:'给矿超过当前通过能力，或给矿槽、过流口有异物。',
+    act:'先减料，堆积不退就停料停机。隔离上游和本机后由授权人员清堵，禁止运转中用杆捅。',
+    verify:'从少量连续给矿开始，料流铺匀，入口不再积料。'
+  },
+  {
+    group:'给排矿', title:'来料一阵浓、一阵稀', scene:'over', danger:false,
+    see:'给矿槽忽满忽空，随后床层也一阵紧、一阵松。',
+    why:'上游泵送不稳、料仓架桥，或加水量随意变化。',
+    act:'联系上游稳住给矿量和浓度。分别记录矿量和水量，别跟着每波来料反复改冲次。',
+    verify:'连续几次同条件取样，给矿浓度、单位时间干矿量和产品量趋稳。'
+  },
+  {
+    group:'给排矿', title:'筛下精矿口突然断流', scene:'blocked', danger:false,
+    see:'原本连续出浆的口突然没水也没矿，或按周期排矿时到点不出浆。',
+    why:'排矿阀未动作、锥斗积砂、出口堵塞或下游管线受阻。',
+    act:'停给矿，按规程停机。隔离上下游、泄压并防止积料突然涌出后由维修清堵。勿站在出口正前方。',
+    verify:'先核对排料去向，再试水、少量试矿，排放按设定规律恢复。'
+  },
+  {
+    group:'给排矿', title:'筛下突然排出粗石', scene:'blocked', danger:false,
+    see:'筛下样中反复出现大于设计筛孔的整块颗粒或床石。',
+    why:'可能是筛网破裂、压框松开、边缘漏料，也可能样品取错口。',
+    act:'核对取样口，停料停机并隔离。检查筛网、接缝和压框，修复后按规定补床。',
+    verify:'试矿后重新筛析，筛下产品中异常粗粒消失，床层保持完整。'
+  },
+  {
+    group:'给排矿', title:'尾矿槽倒灌、漫槽', scene:'over', danger:true,
+    see:'下游液位持续回顶，矿浆越过槽边，可能流向走道或电机。',
+    why:'尾矿沟堵塞、接收池满、下游泵停或来量突然超过输送能力。',
+    act:'从安全处停给矿并按应急规程停机，撤离漫浆区，通知下游及电工。禁止涉浆疏通或继续加水冲堵。',
+    verify:'排料路径恢复，积浆和电气危险排除，经许可试水后再试矿。'
+  },
+  {
+    group:'机械', title:'隔膜边缘随冲次漏浆', scene:'leak', danger:true,
+    see:'锥斗周围随每次起伏喷浆，漏点附近的床层跳动变弱。',
+    why:'橡胶隔膜破裂、夹持处失封或紧固件松动。',
+    act:'离开喷浆和夹挤区，安全停机并报修。停机隔离、泄压、支撑锥斗并控制弹簧储能后由维修处理。',
+    verify:'修后防护复位，先静态注水，再无矿试运，两个阶段都不漏。'
+  },
+  {
+    group:'机械', title:'每跳一次就敲一下', scene:'stop', danger:true,
+    see:'凸轮箱附近出现与冲次同步的金属撞击声，可能伴随抖动。',
+    why:'滚轮与凸轮接触异常、复位弹簧失效或连接处松动。',
+    act:'立即安全停机并报修。隔离验零、支撑锥斗并控制弹簧储能后交维修检查，禁止边转边拧弹簧。',
+    verify:'维修按本机图纸复核后装回护罩，获准无矿试运，敲击消失、负荷正常。'
+  },
+  {
+    group:'机械', title:'机架晃动，地脚移位', scene:'stop', danger:true,
+    see:'固定机架也随锥斗摇摆，地脚出现位移、开缝或异常振动。',
+    why:'锚固松动、基础沉降、构件开裂或传动异常。',
+    act:'立即安全停机，远离并划出警戒区。由维修和土建人员隔离后检查基础、机架及传动，禁止带载紧固。',
+    verify:'确认基础、锚固及设计标高合格，试运时固定机架无异常晃动。'
+  },
+  {
+    group:'机械', title:'轴承升温快，箱体漏油', scene:'stop', danger:true,
+    see:'仪表显示温度持续异常上升，或出现明显漏油、尖叫、焦味。',
+    why:'可能缺油、油品污染、密封破损、轴承损伤或传动负荷过大。',
+    act:'安全停机并报修，不用手试温。完成隔离并冷却后，由维修检查润滑、轴承和传动。发现烟火立即报警撤离。',
+    verify:'修后按本机规定检查油位，获准试运后温度趋势、声音和负荷均正常。'
+  },
+  {
+    group:'机械', title:'电机运转，床层突然停跳', scene:'stop', danger:true,
+    see:'驱动有运行信号或转动声，原有脉动突然消失。',
+    why:'传动带、联接件或凸轮机构可能失效，也可能有部件卡死。',
+    act:'立即安全停机并报修。禁止开罩观察或用手盘动。隔离并控制储能后，由维修核查传动链。',
+    verify:'防护完整，获准带水无矿试车，实际冲次与控制要求相符。'
+  },
+  {
+    group:'机械', title:'护罩缺失或擦碰传动件', scene:'stop', danger:true,
+    see:'传动带或联轴器外露，护罩松脱、变形或出现擦碰声。',
+    why:'防护失效，存在卷入或零件飞出的危险。',
+    act:'未启动就禁止开机，已运行则从安全位置停机。隔离后由维修恢复防护，不得徒手按住护罩。',
+    verify:'防护牢固、间隙合格，配置的联锁经授权测试有效后才可开机。'
+  },
+  {
+    group:'电气', title:'按启动键没有反应', scene:'stop', danger:true,
+    see:'启动指令发出，驱动未运行，面板可能提示急停或联锁未满足。',
+    why:'可能仍在检修、下游未就绪、保护动作或供电异常。',
+    act:'撤销启动指令、禁止给矿。核对检修牌和面板提示，交班长与电工确认。不得擅自解锁或短接联锁。',
+    verify:'检修结束、人员清场、保护可用，由授权人员确认开机条件后按流程重启。'
+  },
+  {
+    group:'电气', title:'跳闸、过载或电机嗡鸣', scene:'stop', danger:true,
+    see:'电机启动困难、只响不转、保护跳闸或电流异常升高。',
+    why:'可能机械卡阻、负载过大、缺相、线路或驱动故障。',
+    act:'停料并安全停机，保留报警代码。禁止反复合闸或调高保护值。隔离后由电工和机修分别排查。',
+    verify:'故障原因已查清，保护正常，获准试运后电流及负载稳定。'
+  },
+  {
+    group:'电气', title:'电柜进水、冒烟或有电弧', scene:'stop', danger:true,
+    see:'柜门有水流入，出现火花、烟雾、焦味或有人报告疑似触电。',
+    why:'存在触电、短路或电弧灼伤风险，积水和金属外壳都可能带电。',
+    act:'立刻远离、警戒并呼叫应急救援。通知授权电工从安全上游断电。严禁涉水、触碰柜体或直接拉人。',
+    verify:'应急人员确认现场安全，电工验电、检修并检测合格，批准后才可送电。'
+  },
+  {
+    group:'电气', title:'全线突然停电', scene:'stop', danger:true,
+    see:'驱动和水泵同时停转，上游残料仍可能流入。',
+    why:'来电后部分设备可能意外启动，槽内仍有积水、积矿和机械储能。',
+    act:'按停电预案撤销启动指令，通知上游停料、防止来电自启。未隔离验零前禁止清堵、拆罩或进入设备。',
+    verify:'电源恢复后确认下游可接料、供水正常、人员清场，获准按流程逐台启动。'
+  },
+  {
+    group:'指标', title:'尾矿跑粗粒重矿', scene:'loss', danger:false,
+    see:'同一取样点连续尾样中，粗粒级有用组分增加，筛析和化验均支持。',
+    why:'可能入料过多、粗粒超限、粗粒未解离，或床层没充分松开。',
+    act:'先核上游分级和给矿量。若确实过载就减料复测，粗粒连生则交工艺员评估再处理。',
+    verify:'在相近原矿条件下复查粗粒尾矿金属量，同时看精矿品位是否达标。'
+  },
+  {
+    group:'指标', title:'尾矿跑细粒重矿', scene:'loss', danger:false,
+    see:'尾矿细粒级金属损失上升，肉眼可能看不出来。',
+    why:'筛下补水过多、给矿带水过大、细泥增多或粒度超出该机有效分选范围。',
+    act:'分开查给矿水和筛下水。若其中一项高于稳定记录，先小步恢复该项。持续跑细则评估分级和细粒回收。',
+    verify:'同一时段取原矿和各产品样，比较细粒级金属损失，别只看尾水清不清。'
+  },
+  {
+    group:'指标', title:'精矿量大，品位却低', scene:'dirty', danger:false,
+    see:'按干重比较，精矿产率上升，化验显示脉石混入增多。',
+    why:'筛网破损、人工床层偏薄、补水不足导致吸入过强，或筛上排料过多。',
+    act:'先辨明排矿方式。有异常粗粒先停机隔离查筛。结构正常再按记录单独校正补水或排料量。',
+    verify:'对比同一元素的精矿品位和回收率，避免提高品位却丢掉更多金属。'
+  },
+  {
+    group:'指标', title:'精矿量少，品位很高', scene:'loss', danger:false,
+    see:'精矿品位提高，但干矿量明显减少，尾矿或床中可能积存重矿。',
+    why:'原矿变贫、排矿受阻、床层过厚或给水过强都可能使产率降低。',
+    act:'先核原矿品位、排矿节奏和是否积矿。排除堵塞后，再查最近改过的那一项。不可只追求高品位。',
+    verify:'待床内存量稳定，按同一时段干矿量和同一元素品位核算回收率。'
+  },
+  {
+    group:'指标', title:'化验与现场观察对不上', scene:'normal', danger:false,
+    see:'床层看似正常，化验大幅跳变，或各出口的金属量合计与给矿不符。',
+    why:'取样时间错位、只取表层、干湿基混用、漏计回流，或把黑色矿粒都认成目标矿物。',
+    act:'先保持工况。按取样规程在指定点分次取代表样，核对样号、水分和流程边界，锡、钽分开核算。',
+    verify:'复样与化验复核一致，计入存量变化后质量和金属平衡在现场允许误差内。'
+  }
+];
+const bank = [
+  {
+    cat:'isolate',scene:'stop',
+    ask:'一室底口堵了，班长已按停机键。拆开排矿管前，还要确认哪一项？',
+    a:['已隔离上锁挂牌、控制余能并验证','控制屏已显示停机，给矿记录已保存','底口已看不到矿浆，电机指示灯已熄灭'],
+    why:'排矿管可能仍存水压和积料。先隔断来料、水源、电源等，按规程上锁挂牌，泄压、防坠并验证隔离，获准后再清堵。'
+  },
+  {
+    cat:'isolate',scene:'stop',
+    ask:'准备检修隔膜，电源已经锁定。锥斗和弹簧还要怎么处理？',
+    a:['支稳可动件、控制弹簧储能并验证','对照厂家图纸记录弹簧长度和锥斗高度','核对电机停转和控制柜上的停机指示'],
+    why:'断电后，锥斗仍可能下落，弹簧仍可能回弹。授权人员要隔离全部危险能量，支稳、泄压、验证后才能作业。'
+  },
+  {
+    cat:'isolate',scene:'stop',
+    ask:'检修结束，哪种状态才具备按规程恢复试机的条件？',
+    a:['复罩清场、人员撤离，依规解锁并通知','检修项目已签字、全部替换件型号已登记','电工已到岗、上个班的试机参数已抄好'],
+    why:'清点工器具，复查部件和防护，确认人员安全。按规定解除隔离、通知受影响人员，取得许可后再试机。'
+  },
+  {
+    cat:'urgent',scene:'normal',
+    ask:'运行中有人跌入传动危险区，你在安全位置且能触及急停。第一步是什么？',
+    a:['立即急停、呼救警戒，启动应急程序','先按常规停机流程等床层里的存矿排空','先查传动报警记录，确认停机原因'],
+    why:'人身危险优先。立即从安全位置急停并报警，防止他人靠近。由受训救援人员控制危险能量后救援，切勿贸然进入。'
+  },
+  {
+    cat:'urgent',scene:'normal',
+    ask:'控制柜冒烟，地上有水。你在危险区外，怎样应对？',
+    a:['撤离报警，通知授权人员安全断电','等确认是电机还是柜内冒烟后再报警','先核对当班电流变化并填写故障单'],
+    why:'烟雾和潮湿环境提示触电、起火风险。撤离并保持他人远离，按应急预案报警，不接触柜体和积水。'
+  },
+  {
+    cat:'urgent',scene:'normal',
+    ask:'护罩突然松脱，传动件外露并有零件飞出。你在安全处可操作急停，先做什么？',
+    a:['立即急停、撤离警戒并报告险情','先等本轮取样结束，再安排正常停机','先核对冲次和上一次维修记录'],
+    why:'零件飞出可能伤人。先避险并制止危险运动，阻止人员靠近。授权人员隔离验证、排除故障、复罩验收后才可试机。'
+  },
+  {
+    cat:'watch',scene:'weak',
+    ask:'连续看几个周期，两室床层的起伏有什么共同特点？',
+    a:['两室抬升都很小，床层松不开','两室都在大幅翻花，颗粒乱窜','仅一室抬升小，二室松散明显'],
+    why:'两边都只轻微起伏，粒间空隙没有充分打开。先比对供水、负荷和脉动记录，再决定试调哪一项。'
+  },
+  {
+    cat:'watch',scene:'strong',
+    ask:'只看床面颗粒的运动，这段最像哪一种工况？',
+    a:['两室翻动过猛，颗粒反复混在一起','两室起伏很小，颗粒挤在一起','一室几乎不动，二室有序回落'],
+    why:'两室都出现大幅翻涌，分层容易被打乱。核对冲程、冲次和补水，不能只凭翻花认定是某个阀门的问题。'
+  },
+  {
+    cat:'watch',scene:'bias',
+    ask:'比较一室和二室的床层抬升幅度，最明显的差别是什么？',
+    a:['一室抬升小，二室松散比较明显','二室抬升小，一室松散比较明显','两室抬升都很小，差别不明显'],
+    why:'图中一室起伏较弱。先与各室自己的正常记录对照，再查一室补水、布料和床层。两室设计参数未必相同。'
+  },
+  {
+    cat:'watch',scene:'blocked',
+    ask:'这台机按连续筛下排矿演示。看完几个周期，两个底口分别怎样？',
+    a:['一室没有排出，二室仍在排出','二室没有排出，一室仍在排出','两个底口都能持续看到物料排出'],
+    why:'一室有进料却不见筛下排出，先报告并按规程控制给矿，核实阀位、排矿方式和堵塞。清堵前必须停机隔离验证。'
+  },
+  {
+    cat:'watch',scene:'over',
+    ask:'先看入料口，再看床层高度。哪句话符合动画？',
+    a:['来料密集，床层明显堆高','来料已经中断，床层逐渐排空','来料很少，床面只有稀疏几粒'],
+    why:'入口物料密集，床层高。先核实给矿负荷和排矿通畅情况，恢复平稳给矿，再看是否仍有积料。'
+  },
+  {
+    cat:'watch',scene:'loss',
+    ask:'沿着黑色重矿粒追踪到末端，最值得记录的现象是什么？',
+    a:['较多黑粒随末端溢流水一起离开','黑粒都从一室底口离开设备','黑粒都留在二室床层里不再移动'],
+    why:'末端夹带黑粒是跑矿线索。确认溢流去向，分时取代表样，结合干矿量和化验判断损失。画面颗数不能当回收率。'
+  },
+  {
+    cat:'watch',scene:'leak',
+    ask:'查看机体外侧，异常水流出现在哪个位置？',
+    a:['一室隔膜附近有水向外喷出','二室隔膜附近有水向外喷出','只有末端溢流，机体外侧无喷水'],
+    why:'一室隔膜附近出现外喷。避开射流并报告，按险情停机隔离、泄压验证后，由授权人员查隔膜、夹紧处和管接头。'
+  },
+  {
+    cat:'watch',scene:'normal',
+    ask:'连续观察两室床层，哪种描述最贴近看到的动作？',
+    a:['随脉动松开再回落，能辨认分层','两室一直翻腾，颗粒没有回落','两室一直紧压在筛面上，几乎不动'],
+    why:'床层有节奏地松散和回落，重粒逐步下沉。外观正常只是第一步，分选效果还要用代表样核实。'
+  },
+  {
+    cat:'method',scene:'normal',
+    ask:'想比较调水前后的效果，怎样取样更能说明问题？',
+    a:['给矿可比，稳定后分流多次取样','只取调水后第一股流出的重产物','只比较两次最深色的那一勺矿样'],
+    why:'给矿性质、粒级和负荷应可比。按规程在安全取样点分时取给矿及各产品样，核对同一时段的干量和化验。'
+  },
+  {
+    cat:'method',scene:'normal',
+    ask:'一室排出的重产物品位升高，能据此认定全机回收率升高吗？',
+    a:['还要核对给矿和各流干量、品位及去向','品位提高多少，回收率就提高多少','只要一室品位高于二室就能确定'],
+    why:'高品位也可能伴随低产量。核算回收率要比较进入目标产品和给矿中的有用组分质量，统一干基并避免重复计算回流。'
+  },
+  {
+    cat:'method',scene:'normal',
+    ask:'一室床层变紧，二室仍和平常一样。没有紧急险情，先查什么？',
+    a:['比对一室供水、给料分布和床层记录','按照二室的设定重写两室全部参数','先把这批矿的问题归到原矿品位变化'],
+    why:'单室变化先查局部差异，再判断是否需要调机。涉及清堵、拆检时，先停机隔离并验证。'
+  },
+  {
+    cat:'method',scene:'normal',
+    ask:'供水、给料已稳定，准备做一次批准范围内的调机试验。怎样确定哪项变化有效？',
+    a:['记下基线，只改一项，稳定后复样对比','同时更换床石和筛网，只比较末次结果','把冲次和水量一起改，只看床面颜色'],
+    why:'保留可恢复的基线，每轮只改变一个因素，记录改变前后和取样结果。若效果变差，按规程恢复基线。'
+  },
+  {
+    cat:'method',scene:'stop',
+    ask:'安装找平时，机架底面已经水平，筛面却有坡度。应如何判断？',
+    a:['查本机安装图，对照筛面设计坡度复测','把机架底面与筛面都按零坡度验收','只量筛面的坡度，不复核机架基准'],
+    why:'机架底面是找平基准，筛面可能保留设计坡度。按厂家图纸核对测点、方向和允许偏差。'
+  },
+  {
+    cat:'method',scene:'normal',
+    ask:'上游筛网调整后，末端夹带细重矿增多。先补哪组证据更有用？',
+    a:['对比给矿粒度分布和溢流各粒级化验','只比较当班和上班的用电总量','只记录一室与二室底口的颜色差异'],
+    why:'先确认入选粒级是否改变，再看哪一粒级的有用组分被夹带。结合流量和去向判断损失，避免盲目加大脉动。'
+  },
+  {
+    cat:'theory',scene:'normal',
+    ask:'这类 JT 锯齿波跳汰机，一个周期内上升和下降水流通常怎样配合？',
+    a:['上升快、时间短，下降慢、时间长','上升慢、时间长，下降快、时间短','上升和下降一样快，持续时间相等'],
+    why:'这里演示的是短促上冲、较缓回落。上冲使床层松开，回落时颗粒有机会按密度、粒度等差异重新排列。'
+  },
+  {
+    cat:'theory',scene:'normal',
+    ask:'记录表里有“隔膜冲程”和“冲次”。这两栏分别填什么？',
+    a:['一次往复的行程、每分钟往复次数','每分钟往复次数、一次往复的行程','床层抬升的高度、电机每分钟转数'],
+    why:'冲程描述机构行程，通常用毫米。冲次描述脉动频率，通常用次/分。床层抬高多少还受水量、负荷等影响。'
+  },
+  {
+    cat:'theory',scene:'normal',
+    ask:'筛下排矿时，细重矿粒怎样到达下方锥斗？',
+    a:['下沉穿过床石间隙和筛孔进入','沿上层水流越过末端溢流堰进入','由筛下补水管随清水直接送入'],
+    why:'尺寸合适的重粒经床石间隙穿过筛孔，落入锥斗。不同排矿结构有不同通道，现场先认清本机配置。'
+  },
+  {
+    cat:'theory',scene:'normal',
+    ask:'为什么不能直接把一室底口叫精矿、二室底口叫尾矿？',
+    a:['要核实每股产品的去向、取样和化验','只看哪个底口靠近给矿端就能区分','只看两室底口的直径就能确定'],
+    why:'两室都可能产出有用重矿物。按实际流程追踪去向，再用取样结果判断产品归属。'
+  },
+  {
+    cat:'theory',scene:'stop',
+    ask:'两台设备都写着 JT5-2，能直接照搬邻机冲程和冲次吗？',
+    a:['先核实本机结构、允许范围和入选物料','只要设备型号相同就采用邻机数值','只要处理相同矿种就使用目录最大值'],
+    why:'同型号也可能有不同传动、筛网和排矿配置。核对本机资料和批准的基线，按实测调整。机械冲程调整必须停机隔离验证。'
+  },
+  {
+    cat:'theory',scene:'normal',
+    ask:'床层需要松散，为什么还要避免持续猛烈翻花？',
+    a:['过度扰动会让已分层的颗粒重新混杂','翻花越猛，重矿穿筛就一定越彻底','翻花只影响噪声，不影响颗粒分层'],
+    why:'适度松散给颗粒重新排列的机会。过度扰动会破坏分层，还可能增加夹带，最后要以取样对比评估。'
+  }
+];
+/* Interactive cutaway. Relative motion only. */
+const V={scene:'normal',focus:-1,zoom:0,rate:.5,play:!matchMedia('(prefers-reduced-motion: reduce)').matches,t:1,frame:0,phase:.36,last:0,flow:0,canvas:null,ctrl:null};
+function animateJig(now){
+ requestAnimationFrame(animateJig);
+ let canvas=V.canvas;
+ if(!canvas||!canvas.isConnected||document.hidden||now-V.last<29)return;
+ let dt=Math.min((now-V.last)/1000,.066);V.last=now;
+ let ww=canvas.clientWidth;if(!ww)return;
+ let ratio=Math.min(2,window.devicePixelRatio||1),w=Math.round(ww*ratio),h=Math.round(w*456/900);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;V.dirty=true}
+ if(!V.play&&!V.dirty)return; V.dirty=false;
+ const c=canvas.getContext('2d'),s=V.scene,C=V.ctrl||[2,2,2,2,2];
+ let [feed,water,amp,freq,bed]=C;
+ const dead=['stop','dry','fill'].includes(s),empty=dead||s==='idle'||s==='flush',wet=s!=='dry',blocked=s==='blocked',leak=s==='leak',heavy=s==='over',hard=s==='strong',poor=s==='weak',uneven=s==='bias',carry=s==='loss',mud=s==='dirty',low=s==='low';
+ let m=V.play?dt*V.rate:0;
+ V.t+=m; if(!dead)V.phase+=m*(.96+.19*(freq-2)); if(!empty)V.flow+=m*(1+(feed-2)*.19+(heavy?.6:0));
+ const t=V.t,T=V.flow,p=V.phase%1,up=p<.29,lift=dead?0:(up?Math.sin(p/.29*1.571):Math.pow((1+Math.cos((p-.29)/.71*Math.PI))*.5,1.12));
+ let phase=dead?(wet?s==='fill'?'注水检查':'停机观察':'停机检查'):(up?'快升 · 松床':'缓落 · 沉降');
+ let indicator=document.getElementById('phase');if(indicator&&indicator.textContent!==phase){indicator.textContent=phase;indicator.className=up&&!dead?'rising':''}
+ const u=w/900;
+ c.setTransform(u,0,0,u,0,0);c.clearRect(0,0,900,456);
+ if(V.zoom){c.translate(450,215);c.scale(1.68,1.68);c.translate(-(V.zoom===1?280:608),-197)}
+ const TAU=Math.PI*2,blue='#006fd7',dark='#193749',orange='#e66a15',cyan='#00a4bf';
+ function path(a,fill,stroke,l=1){c.beginPath();for(let i=0;i<a.length;i+=2)i?c.lineTo(a[i],a[i+1]):c.moveTo(a[0],a[1]);if(fill){c.closePath();c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=l;c.stroke()}}
+ function line(a,b,d,e,col,l=1){path([a,b,d,e],null,col,l)}
+ function gradient(x,y,x1,y1,...a){let g=c.createLinearGradient(x,y,x1,y1);a.forEach((q,i)=>g.addColorStop(i/(a.length-1),q));return g}
+ function rect(x,y,w,h,col,border,r=0,l=1){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=col;c.fill();if(border){c.lineWidth=l;c.strokeStyle=border;c.stroke()}}
+ function circ(x,y,r,col,o,l=1){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=col;c.fill();if(o){c.strokeStyle=o;c.lineWidth=l;c.stroke()}}
+ function txt(x,y,str,size,color,bold=700){c.font=bold+' '+size+'px "Microsoft YaHei",sans-serif';c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y)}
+ function steel(x,y,ww,hh,vert=true){rect(x,y,ww,hh,gradient(x,y,vert?x+ww:x,vert?y:y+hh,'#284b65','#4c7692','#8babbf','#476881','#25465d'),dark,1);line(x+1,y+1,x+ww-1,y+1,'#deeff7',1)}
+ function bolt(x,y,r=3){circ(x,y,r+1,'#224861');circ(x,y-1,r,'#bed3e2');line(x-1,y-2,x+1,y,'#41657a',1.3)}
+ function arrow(x,y,X,Y,color,l=4,a=10){let z=Math.atan2(Y-y,X-x);line(x,y,X-Math.cos(z)*a*.65,Y-Math.sin(z)*a*.65,color,l);path([X,Y,X-Math.cos(z-.52)*a,Y-Math.sin(z-.52)*a,X-Math.cos(z+.52)*a,Y-Math.sin(z+.52)*a],color)}
+ function part(x,y,r,ore,i=0){
+  if(ore){circ(x,y,r,i%2?'#291932':'#101117','#0c0c1d',.6);if(r>2)circ(x-r*.3,y-r*.38,r*.28,'#747286')}
+  else{path([x-r,y,x-r*.55,y-r*.87,x+r*.47,y-r*.96,x+r,y+r*.16,x+r*.38,y+r*.87,x-r*.58,y+r*.76],i%3?'#ffd32b':'#fff','#b18913',.9);path([x-r,y,x+r*.48,y-r*.9,x+r*.21,y+r*.35],i%3?'#fffad4':'#ffd32b')}
+ }
+ function valve(x,y){steel(x-11,y-6,22,12,false);rect(x-15,y-4,30,8,'#d26c11',dark,2);line(x+5,y-4,x+29,y-13,'#244d5c',5);rect(x+21,y-18,18,7,'#ff8a18',dark,2)}
+ function tag(x,y,str,ax,ay,active=false,col=dark){
+  let fs=V.zoom?14:ww<500?25:21,W=fs*(str.length+.92),H=fs+14,base=active?orange:col;
+  if(ax!=null){path([ax,ay,ax+(x-ax)*.45,y,x,y],null,base,2);circ(ax,ay,4.4,base,'#fff',1.7)}
+  rect(x-W/2,y-H/2,W,H,active?orange:'#ffffffee',active?orange:'#bbd0dc',6,1.4);txt(x,y+1,str,fs,active?'#fff':base);
+ }
+ function pulse(x,y,r){c.strokeStyle='rgba(237,111,13,'+(.95-(t%1)*.75)+')';c.lineWidth=3.7;c.beginPath();c.ellipse(x,y,r+(t%1)*9,r*.53+(t%1)*7,0,0,TAU);c.stroke()}
+ // Anchored steel frame, feet and bracing
+ c.save();c.translate(460,400);c.scale(1,.067);let sh=c.createRadialGradient(0,0,0,0,0,405);sh.addColorStop(0,'#61899e42');sh.addColorStop(1,'#68869900');circ(0,0,405,sh);c.restore();
+ for(let x of [140,455,770]){steel(x+18,202,21,176);steel(x+9,372,38,8,false)}
+ steel(147,338,664,13,false);
+ for(let i=0;i<2;i++){let x=134+i*316;
+ path([x+3,376,x+16,376,x+112,240,x+97,240],'#50738a','#284658',1.8);
+ path([x+298,376,x+311,376,x+222,240,x+207,240],'#50738a','#284658',1.8)}
+ // Feed and overflow launders
+ path([8,68,43,53,154,113,124,131], '#829aaa',dark,2);
+ path([9,68,125,127,125,145,8,88], '#365c73',dark,2);
+ path([9,67,125,126,125,135,9,77], '#94b4c7');
+ path([757,136,789,118,884,156,854,178],'#aec4d1',dark,2);
+ path([754,138,858,173,858,193,754,161],'#3d6175',dark,2);
+ if(!empty){
+ path([13,56,45,48,160,106,151,132,11,67],gradient(17,59,134,130,'#d7ab51','#e4c98a','#e0ae42'));
+ path([756,119,789,112,879,151,890,167,873,204,850,174,758,139],gradient(766,122,890,190,'#96d0cf','#efcd64','#d6aa43a0'));
+ for(let i=0;i<(heavy?50:26);i++){let v=(i/(heavy?50:26)+T*.86)%1;part(16+135*v,54+v*65+Math.cos(i*6.7)*(heavy?12:6),4+i%3,i%5===0,i)}
+ for(let i=0;i<25;i++){let v=(i/25+T*.8)%1;part(751+129*Math.min(1,v*1.14)+Math.sin(i*35)*6,123+v*39+Math.sin(i*49)*7+Math.pow(v,12)*55,3+i%3,carry?i%2===0:i===3,i)}
+ }
+ // projected rim and inner wall
+ path([119,97,159,65,793,65,759,97],'#d9ebf4',dark,2);steel(155,65,638,12,false);
+ path([759,97,793,65,793,213,759,243],gradient(759,100,793,100,'#224359','#588098','#36596d'),dark,2);
+ path([126,98,158,77,786,77,756,98,756,227,126,227],wet?'#82cada':'#cad8df');
+ if(wet){path([127,125,160,97,785,97,753,125],gradient(150,98,150,125,'#71d7e8','#c3f5f9'));for(let k=0;k<29;k++){let a=133+((k*53+T*94)%609),b=100+(k%5)*5;line(a,b,a+12,b-1,'#f2feffab',1.7)}}
+ for(let k=0;k<2;k++){
+  let x=125+317*k,cx=x+158,eh=x+316;
+  let strength=(poor||uneven&&!k?.13:hard?1.96:1)*(.48+amp*.26)*(.66+water*.17);
+  let d=dead?0:Math.min(11,5*strength)*lift,yy=278-d;
+  // chambers and flexible diaphragm
+  path([x+1,224,eh,224,eh-32,272,cx+22,365,cx-22,365,x+30,272],gradient(x,226,eh,360,'#193d56','#84a5b8','#27445b'),dark,2);
+  path([x+10,225,eh-10,225,eh-42,yy,cx+13,355-d,cx-13,355-d,x+42,yy],wet?gradient(x+30,225,x+70,363,'#62bdde','#c1f3f6','#36abcb'):'#dbe5ed',dark,2);
+  for(let side of [-1,1]){
+    let h=cx+side*119;
+    path([h,248,h+side*17,248,h+side*7,258,h+side*13,262,h,yy+5,h-side*17,yy+5,h-side*6,264,h-side*11,258],gradient(h-15,259,h+10,259,'#132e43','#60778c','#142935'),dark,1);
+    steel(h-16,245,32,6,false);steel(h-23,yy-3,33,6,false);
+  }
+  if(wet&&!dead)for(let i=-1;i<2;i++){
+   let dx=cx+i*64,Ay=260-Math.min(17,10*strength)*lift;
+   if(up)arrow(dx,Ay+11,dx,Ay-22,'#0075bc',4,12);else arrow(dx,Ay-17,dx,Ay+7,'#278dc0',3.3,10)
+  }
+  if(wet&&!dead)for(let i=0;i<17;i++){let v=(i*.24+t*.39*(dead?0:1))%1;circ(cx+Math.sin(i*23)*(v*96+11),326-v*95,i%2+1,'#eeffff9e')}
+  let xx=k?cx+104:cx-104,sg=k?1:-1;
+  steel(xx+(sg<0?-86:0),269,86,14,false);rect(xx+(sg<0?-88:81),265,8,23,'#3d7391',dark,1);
+  if(wet&&!dead)arrow(xx+sg*77,276,xx,276,'#0081e3',5,12);
+  steel(cx-13,350-d,26,35);
+  if(wet)rect(cx-6,350-d,12,35,'#64b9ce');
+  if(!empty&&!(blocked&&!k)){
+   path([cx-7,382,cx+7,382,cx+10,410,cx-11,410],'#84ccdfab');
+   for(let i=0;i<26;i++){
+    let v=(i*.041+T*.383)%1,dx=Math.sin(i*43)*(4+Math.max(0,1-v*1.6)*95);
+    part(cx+dx,225+v*180,2.1+i%3,mud?i%3!==1:i%11!==0,i)}
+  }
+  valve(cx,370);
+  if(blocked&&!k){for(let i=0;i<30;i++)part(cx+Math.sin(i*43)*(9+i*.6),359-i*.98,4,i%4!==0,i);pulse(cx,348,34)}
+  if(leak&&!k){for(let i=0;i<18;i++){let v=(i*.056+T*1.8)%1;circ(167-92*v,255-20*v+109*v*v+(i%5)*4,3+i%4,'#068ee0bf')}pulse(163,254,27)}
+  // Cross section above fixed screen
+  let waterY=low?165:122;
+  rect(x,98,317,121,gradient(x,97,x,185,'#809dac','#becfd6'));
+  if(wet){
+    rect(x,waterY,317,220-waterY,mud?gradient(x,waterY,x,221,'#ead891','#bc9852'):gradient(x,waterY,x,222,'#96e4f7','#4bbedc','#1a9ac2'));
+    for(let j=0;j<316;j+=2){
+     let z=waterY+(dead?0:Math.sin(j*.069-t*6)*2.2+Math.sin(j*.15+t*7)*strength*1.3);
+     line(x+j,z,x+j,waterY+7,mud?'#edda86':'#92e2f1',2.1);line(x+j,z,x+j+2,z-.5,'#fff',1.8)
+    }
+    for(let i=0;i<22;i++){let v=(i*.37+V.phase*.7)%1;circ(x+13+(i*143%287),waterY+3+(1-v)*(209-waterY),1.4+i%3,'#ecffff70','#ffffffaa',.7)}
+  }
+  // Material bed. Dark heavy grains settle faster through voids in the ragging.
+  c.save();c.beginPath();c.rect(x,94,317,126);c.clip();
+  let rows=bed>=3?3:bed<=1?1:2;
+  if(!empty){
+   let stack=(heavy?24:0)+(feed-2)*6, top=206-rows*8-26-stack;
+   for(let i=0;i<142+stack*2;i++){
+    let ore=i%5===0, v=((i*53.16)%306)/306;
+    let h0=(Math.sin(i*29.2)+1)*.49, xi=x+((v+T*(ore?.035:.074))%1)*316;
+    let y0=ore?195-(rows-2)*7-h0*14:top+h0*(25+stack);
+    let a=Math.min(61,strength*(ore?13:28)*(1+Math.sin(i*5)*.21))*lift;
+    if(hard||amp>=4)y0+=Math.sin(t*7+i*20)*11;
+    part(xi,y0-a+(heavy?Math.sin(v*6)*6:0),3.2+(i%7)*.41,ore,i);
+   }
+   for(let i=0;i<10;i++){let v=(i*.1+T*.34)%1;part(x+15+i*31+Math.sin(v*7)*4,161+v*66-12*lift*strength,3.5,true,i)}
+   for(let i=0;i<19;i++){let v=(i*.0526+T*.34)%1;part(x+317*v,(low?166:135)+Math.cos(i*7)*5-3*lift,3.8+i%3,carry&&i%3===0,i)}
+  }
+  for(let row=0;row<rows;row++)for(let i=0;i<27;i++){
+   let bx=x+5+i*12+(row%2)*6,by=211-row*9-lift*(1+row)*Math.min(6,2.7*strength);
+   circ(bx,by,5.5,'#536372','#283948');circ(bx-1.5,by-1.6,2.5,'#92a4b5')}
+  c.restore();
+  rect(x,217,317,8,'#39687c');for(let i=0;i<32;i++)rect(x+i*10,217,5,8,'#d6e2ea',dark,1);
+  steel(x,224,316,10,false);for(let i=0;i<8;i++)bolt(x+15+i*41,229,2.2)
+ }
+ steel(120,90,644,12,false);
+ for(let x of [117,435,752]){steel(x,93,14,151);bolt(x+7,97);bolt(x+7,231);steel(x-3,233,20,165);steel(x-13,393,41,9,false);bolt(x+7,386);bolt(x+7,248)}
+ for(let i=0;i<15;i++)bolt(145+i*42,96,2);
+ for(let x of [280,600]){rect(x-41,72,82,33,'#193e54','#87a3b2',4);txt(x,89,x===280?'一室':'二室',ww<500?24:20,'white')}
+ if(!V.zoom){
+  tag(81,27,'给矿',49,63,V.focus===0);tag(814,51,'溢流',831,136,V.focus===4);
+  tag(68,219,'筛网',149,221,V.focus===3);tag(822,253,'床石',732,206,V.focus===2);
+  tag(83,318,'补水',91,275,V.focus===1,blue);tag(807,320,'隔膜',723,262,V.focus===1);
+  tag(283,429,'一室重产物',null,null,V.focus===3);tag(600,429,'二室重产物',null,null,V.focus===3);
+  if(V.focus===0){arrow(106,40,182,77,orange,6,16);pulse(153,132,36)}
+  if((V.focus===1&&up)||(V.focus===2&&!up)){for(let a of [282,602]){if(V.focus===1)arrow(a-6,191,a-6,124,orange,7,17);else arrow(a+18,125,a+18,192,orange,7,17)}}
+  if(V.focus===3){pulse(281,221,40);pulse(599,221,40)}
+  if(V.focus===4){arrow(794,103,879,135,orange,6,15);pulse(869,165,28)}
+ }else{
+  let mid=V.zoom===1?281:600;
+  tag(mid-104,175,'床石',mid-61,206,false);tag(mid+94,257,'筛网',mid+50,222,false);tag(mid,319,'筛下',null,null,false)
+ }
+}
+requestAnimationFrame(animateJig);
+const $=id=>document.getElementById(id),root=$('root');
+const glyph={learn:'M3 5h18v14H3z M10 9l5 3-5 3z',lab:'M5 3v7m0 4v7M12 3v11m0 4v3M19 3v3m0 4v11 M2 10h6v4H2z M9 14h6v4H9z M16 6h6v4h-6z',fault:'M14 3a6 6 0 0 0-6.7 7.4L2 16a3 3 0 0 0 4 4l5.6-5.4A6 6 0 0 0 20 8l-4 4-4-4 4-4z',exam:'M9 4H5v17h14V4h-4M9 2h6v5H9z M8 13l3 3 5-5',warn:'M12 3L1.7 21h20.6z M12 9v5m0 3v.2',zoom:'M3 7V3h4m10 0h4v4m0 10v4h-4M7 21H3v-4',layers:'M12 2L1 8l11 6 11-6z M2 12l10 6 10-6M2 16l10 6 10-6',play:'M6 4v16l14-8z',pause:'M8 5v14M16 5v14',reset:'M4 9a8.5 8.5 0 1 1 0 7M4 3v6h6',done:'M4 12l5 5L20 6',book:'M12 6C8 3 5 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-3-1-6-1-10 2v15',history:'M4 9a8.5 8.5 0 1 1 0 7M4 3v6h6M12 8v5l4 2',plus:'M12 5v14M5 12h14',sound:'M4 14h4l6 5V5L8 10H4zM17 9q3 3 0 6M19 6q6 6 0 12',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'};
+function ico(k,w=21){return '<svg width="'+w+'" height="'+w+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='pause'?3.8:1.9)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph[k]+'"/></svg>'}
+const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+function load(k,f){try{return JSON.parse(localStorage.getItem('jt52.v1.'+k))??f}catch{return f}}
+function save(k,v){try{localStorage.setItem('jt52.v1.'+k,JSON.stringify(v));return true}catch{return false}}
+let timeout;function toast(s){let el=$('toast');el.textContent=s;clearTimeout(timeout);timeout=setTimeout(()=>el.textContent='',3500)}
+function box(title,body){$('modalTitle').textContent=title;$('inside').innerHTML=body;$('dialog').showModal();$('dialog').scrollTop=0}
+function closeBox(){$('dialog').close()}
+const btn=(txt,fn,cl='',more='')=>'<button class="'+cl+'" onclick="'+fn+'" '+more+'>'+txt+'</button>';
+const badge=(s,cl='')=>'<span class="badge '+cl+'">'+s+'</span>';
+const banner=(s,red='')=>'<div class="banner '+red+'">'+ico('warn',22)+'<p>'+s+'</p></div>';
+const head=(h,p='',action='')=>'<div class="title"><div><h1>'+h+'</h1>'+(p?'<p class="sub">'+p+'</p>':'')+'</div>'+action+'</div>';
+const tabs=(labels,n,fn)=>'<div class="tabs">'+labels.map((s,i)=>btn(s,fn+'('+i+')',n===i?'active':'','aria-pressed="'+(n===i)+'"')).join('')+'</div>';
+function player(scene='normal',focus=-1,ctrl=null,title='双室剖面'){
+ Object.assign(V,{scene,focus,ctrl,dirty:true,zoom:0});
+ return '<section class="player"><div class="bar playerTop"><h3>'+ico('layers')+title+'</h3><span id="zooms">'+tabs(['整机','一室','二室'],0,'zoom')+'</span></div><div class="scene"><canvas id="machine" width="900" height="456" aria-label="JT5-2 双室跳汰机动态剖面。入料从左到右，筛下设两个排料口。"></canvas><div class="legend"><span><i></i>重矿粒</span><span><i class="gold"></i>轻石粒</span><span><i class="rock"></i>床石</span><span><i class="water"></i>水流</span></div></div><div class="play">'+btn(playText(),'playToggle()','playBtn','id="playToggle"')+btn(ico('reset',19)+'重播','replay()','plain','aria-label="重播"')+'<span class="grow"></span><span id="phase" aria-live="off"></span><span class="grow"></span>'+btn(V.rate+'×','speed()','times','id="speed" aria-label="切换动画速度"')+'</div></section>'
+}
+function bind(){V.canvas=$('machine');V.dirty=true}
+function zoom(i){V.zoom=i;V.dirty=true;$('zooms').innerHTML=tabs(['整机','一室','二室'],i,'zoom')}
+function playText(){return V.play?ico('pause',17)+'暂停':ico('play',17)+'播放'}
+function playToggle(){V.play=!V.play;$('playToggle').innerHTML=playText()}
+function speed(){V.rate=V.rate===.25?.5:V.rate===.5?1:V.rate===1?1.5:.25;$('speed').textContent=V.rate+'×';if(!V.play)playToggle()}
+function replay(){Object.assign(V,{t:0,flow:0,phase:0,dirty:true});if(!V.play)playToggle()}
+const isolation='由授权人员隔断电源、供水、给矿和其他危险能量，按规程上锁挂牌，泄压，防止积料涌出，支稳可动锥斗、控制弹簧储能，验证隔离有效后才可作业。';
+function safety(){box('开机与检修安全',banner('<b>遇到人身险情，先避险。</b> 能从安全位置操作时立即急停，报警、警戒，按现场预案处置。电柜冒烟、积水可能带电时远离，请授权人员安全断电。','red')+'<h3>启动前</h3><p>对照本机规程确认检修结束、人员撤离、护罩和联锁完好。上下游联络和开机预警完成，接料就绪并取得开机许可。</p><h3>运行时</h3><p>只在规定位置观察、取样或操作获准的外置控制。禁止伸手、探杆、跨越护罩、触摸传动件或下到锥斗下方。</p><h3>清堵、拆检、动冲程之前</h3><p>'+isolation+'</p><p><b>急停按钮不能代替能量隔离。</b> 检修后复装护罩、清点工具、撤人，按程序解锁、通知并获准试机。未经授权不得复位或解锁。</p>')}
+function reference(){box('适用机型与资料','<p>按江西赣州常见 JT5-2 单列双室锯齿波跳汰机绘制，示范人工床层、筛下排矿。实际设备的左右式、相位、驱动、筛孔和排矿方式须逐项核实。筛上排重物型另设排出通道，需查本机图纸。</p><h3>先核对本机，再谈数字</h3><p>江西锐诺的 JT5-2 产品表列出隔膜冲程 15、20、25 mm，冲次 80～120 次/分。这只说明该目录机型可供核对的规格，不能据此选开机值或推定连续可调。冲次与电机转速要分栏记录。</p><p>图中动作、颗粒大小、数量和夹带均为教学示意。两室同步只为看清周期，不能用来推算实际相位、转速、处理量或回收率。</p><h3>查阅原始资料</h3><ol>'+[
+ ['https://www.ruinuojixie.com/product/ju-chi-bo-tiao-tai-ji.html','江西锐诺 · JT5-2 结构与规格表'],
+ ['https://jdkyzb.com/productinfo/3002951.html','江西捷登 · JT 系列安装、调整与运行'],
+ ['https://www.mdpi.com/2075-163X/10/11/998','Ambrós · 跳汰分层机理与影响因素'],
+ ['https://www.osha.gov/control-hazardous-energy','OSHA · 危险能量控制与上锁挂牌'],
+ ['https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm','HSE · 机械检修隔离与防护']
+ ].map(([u,n])=>'<li><a href="'+u+'" target="_blank" rel="noopener noreferrer">'+n+'</a></li>').join('')+'</ol><p class="small">资料供交叉核对，现场执行以本机说明书、批准的操作规程和当地适用要求为准。</p>')}
+let page=0;
+function go(n,top=true){
+ if(active&&n!==3){toast('考试中请先交卷或退出考试');return}
+ page=n;
+ $('nav').innerHTML=['原理动画','调试实操','故障速查','现场考试'].map((v,i)=>btn(ico(['learn','lab','fault','exam'][i])+v,'go('+i+')',i===page?'active':'',(active&&i!==3?'disabled ':'')+(page===i?'aria-current="page"':''))).join('');
+ $('safe').innerHTML=ico('warn',18)+'安全须知';$('safe').disabled=!!active;$('refs').hidden=!!active;$('refs').style.display=active?'none':'';
+ [lesson,lab,diagnosis,exam][page]();bind();if(top)window.scrollTo(0,0)
+}
+function download(name,str,type='text/csv;charset=utf-8'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function csv(rows,name){download(name+'.csv','\uFEFF'+rows.map(r=>r.map(c=>{let v=String(c??'');if(/^[\s]*[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}).join(',')).join('\r\n'))}
+function stamp(ts=Date.now()){let d=new Date(ts),z=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())}
+const noteAbout='本图演示筛下排矿，黑粒仅代表重矿物。具体排矿方式、冲程和冲次按本机说明书与批准的试车记录核对。';
+const course=[
+ ['矿浆从哪里进？','从左上角给矿槽看起。矿浆先过一室，再过二室。看黄白石粒向右走，同时盯住黑色重矿粒。'],
+ ['快升，床层松开','看蓝色箭头。隔膜往复使水流向上脉动，把颗粒托松。筛网固定，床层要能松开，也要能合拢。'],
+ ['缓落，重粒下沉','看黑粒逐步靠近灰色床石，黄白石粒多在上层。水流回落较慢，经过多个周期，重粒有机会向下钻。'],
+ ['穿筛，两室分别收矿','比筛孔小、能穿过床石空隙的重粒进入锥斗，从两个底口分别排出。先分开取样，不能只凭位置定精矿和中矿。'],
+ ['看末端，防止跑矿','上层轻料随水从右侧溢流。少量黑粒也可能被带走。查清溢流去向，按粒级取样、化验，再判断金属损失。']
+];
+let step=0;
+function lesson(){
+ root.innerHTML=head('<b>JT5-2</b> 双室锯齿波跳汰机<span class="place">江西 · 赣州</span>','跟着黑色矿粒，看懂一台跳汰机怎样分选。',btn(ico('book')+' 机型资料','reference()','headingAct'))+
+ '<div class="grid"><div>'+player('normal',step)+'<div class="aside"><strong>看图要点</strong>　'+noteAbout+'</div></div><section class="panel"><div class="bar"><h2>分选过程</h2><span id="stepCount"></span></div><div class="stepList" id="stages"></div><div class="actions">'+btn('下一步','nextStep()','','id="nextStep"')+btn(ico('lab',19)+'练习调机','go(1)','primary')+'</div></section></div>'+
+ banner('<b>现场先看安全条件。</b> 清堵、拆罩、调机械冲程或弹簧前，必须停机隔离并验证。遇人身险情立即按现场应急预案处置。')+
+ '<details><summary>为什么水流要快升、缓落？</summary><p>上冲时间短，把原本挤紧的矿粒托松。回落时间较长，颗粒在空隙中重新排列。密度、粒度、形状和解离程度都会影响去向。点击速度键可切换 0.25×、0.5×、1×、1.5×，播放速度不代表现场冲次。</p></details>'+
+ '<details><summary>我的设备有筛上排矿口，怎么看？</summary><p>先找筛面附近独立的重物排出口和对应的接料槽。粗重粒可能留在筛面上从专门的口排出，末端另有上层溢流。按本机图纸逐个核对出口，连同筛下产品分开取样。不得把所有筛上物当尾矿。</p></details>';
+ chooseStep(step)
+}
+function nextStep(){chooseStep((step+1)%course.length)}
+function chooseStep(i){step=i;V.focus=i;V.dirty=true;
+ $('stages').innerHTML=course.map(([a,b],j)=>btn('<span class="chapter"><span class="num">'+(j+1)+'</span>'+a+ico(j===i?'play':'plus',18)+'</span>'+(i===j?'<span class="detail">'+b+'</span>':''),'chooseStep('+j+')','step '+(j===i?'active':''),'aria-expanded="'+(j===i)+'"')).join('');
+ $('stepCount').innerHTML=badge('第 '+(i+1)+' / 5 步');$('nextStep').textContent=i===4?'从头看':'下一步';
+ if(i===1||i===2){V.phase=i===1?.16:.48;V.t=1}
+ if(V.canvas?.isConnected&&V.canvas.getBoundingClientRect().top<0) V.canvas.closest('.player').scrollIntoView({block:'start'})
+}
+let group='全部',query='',fi=0;
+const groups=['全部','床层','水路','给排矿','机械','电气','指标'];
+const faultAni={0:'weak',1:'strong',3:'bias',7:'bias',8:'dirty',10:'over',12:'blocked',15:'leak',25:'loss',26:'loss'};
+function diagnosis(){
+ root.innerHTML=head('故障速查','按现象查原因，再看怎么处理和复验。',badge('6 类 · '+faults.length+' 种情况'))+
+ '<div class="faultGrid"><section class="panel"><input id="search" aria-label="搜索故障" type="search" placeholder="搜现象，如 跑矿、堵、漏浆" value="'+esc(query)+'" oninput="query=this.value;listFaults(true)"><div id="filters" class="filter"></div><div class="bar small"><span id="found"></span>'+btn('重置筛选','filterGroup(-1)','plain')+'</div><div class="faultList" id="findList"></div></section><section id="faultInfo" class="panel"></section></div>';
+ listFaults(false)
+}
+function filterGroup(i){group=groups[i]||'全部';query=$('search').value='';listFaults(true)}
+function listFaults(reset){
+ $('filters').innerHTML=groups.map((g,i)=>btn(g,'filterGroup('+i+')',g===group?'sel':'')).join('');
+ let words=query.trim().toLowerCase().split(/\s+/),out=faults.map((f,i)=>({...f,i})).filter(f=>(group==='全部'||group===f.group)&&words.every(k=>[f.title,f.see,f.why,f.act,f.verify,f.group,f.scene==='loss'?'跑矿':'',f.scene==='weak'?'压床不跳':''].join(' ').includes(k)));
+ if(reset||!out.some(f=>f.i===fi))fi=out[0]?.i??-1;
+ $('found').textContent=out.length+' 条结果';
+ $('findList').innerHTML=out.map(f=>btn(badge(f.group,f.danger?'hot':'')+f.title+'<span class="grow"></span>'+(f.danger?'<span class="danger">'+ico('warn',17)+'</span>':''),'pickFault('+f.i+')',f.i===fi?'sel':'','data-idx="'+f.i+'"')).join('')||'<p>未找到对应现象。可换一个关键词，或重置筛选。</p>';
+ $('findList').scrollTop=0;pickFault(fi,false)
+}
+function pickFault(i,scroll=true){fi=i;let f=faults[i],el=$('faultInfo');if(!f){el.innerHTML='<h3>现象无法判断时</h3><p>有危险先避险，按现场规程报告并安全停车。保留报警和运行记录，请班长或维修人员确认。</p>';return}
+ for(let b of $('findList').children)b.classList.toggle('sel',Number(b.dataset.idx)===i);
+ el.innerHTML='<div class="bar"><h2>'+f.title+'</h2>'+badge(f.danger?'停机 / 禁启':'先核实',f.danger?'hot':'')+'</div>'+
+ (f.danger?banner(f.act,'red'):'')+'<dl class="facts">'+[['看现象',f.see],['查原因',f.why],...(f.danger?[]:[['怎么做','<strong>'+f.act+'</strong>']]),['怎么验',f.verify]].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>'+
+ (faultAni[i]?'<div class="mini">'+player(faultAni[i],-1,null,'现象示意')+'</div>':'')+
+ '<div class="aside"><strong>涉及检修、清堵或接触设备时</strong>　'+isolation+'</div><div class="row" style="margin-top:15px">'+btn('返回列表',"$('search').scrollIntoView({block:'start'})")+btn('安全须知','safety()','plain')+'</div>';
+ bind();if(scroll&&matchMedia('(max-width:920px)').matches)el.scrollIntoView({block:'start'})
+}
+const routines=[
+ ['找平与验收','dry','机架找平，保留筛面设计坡度。','按安装图找到机架指定基准，清洁测面，用校准水平仪分别量两长边和两端横梁，核对四角标高。由安装人员按图调整支承、紧固复测。','确认基础、锚固和测量记录符合厂家允许偏差，机架无扭曲，严禁把筛面强行调成水平。'],
+ ['开机前检查','dry','确认可以开机，再发出预警。','检修隔离期间由授权人员核查筛网压框、床石铺设、排矿通道、隔膜、润滑、紧固和防护。床石要能留在筛面、保留重粒穿过的空隙。','防护、急停和联锁按规程验收。清场、解除隔离、上下游确认和开机许可全部完成。'],
+ ['注水查漏','fill','先让筛下水路具备工作条件。','按本机程序确认排矿阀初始位置，开补水充至要求水位。站在安全观察点查两支路、水位和漏点。','水源稳定、无异常泄漏、下游可以接料。缺水或漏水先处理，禁止干开。'],
+ ['有水无矿试运','idle','先看两室脉动，再谈给矿。','预警、获准后按本机启动设定开主机。待驱动稳定，用获准的调速装置调到试车记录值，核对实际冲次。','两室按各自正常节奏工作，电流、声音、温升和振动正常，无冲击和泄漏。异常停机报告。'],
+ ['少量均匀给矿','normal','观察左端布料和两个底口。','先少量连续给矿。看入料是否铺匀、两室能否松开再合拢、各口能否按设计排料。稳定后才分步接近批准负荷。','固定时段记录干矿量、粒级、浓度、各室补水、冲程、冲次和排矿情况。在指定点取代表样。'],
+ ['稳定与复样','normal','每轮只改一项。','先稳住入料和供水，找与上次正常记录差别最大的因素。在批准范围内小步试调，待物料通过并稳定后再分流取样。','对照给矿及各产品干量和同一元素品位。若结果变差，按规程恢复原工况。'],
+ ['正常停车','flush','先停料，后停主机。','先通知上下游、停止给矿，按本机程序带水处理存料。需降冲次的调速型先按规定降冲次，再停主机，依规定处理供水、排料与积水。','确认无异常积料、无误启动风险，记录交班。需要清理或拆检，必须另行停机隔离并验证。'],
+ ['检修隔离','stop','按停机键后，仍可能有能量。',isolation,'复装护罩、清点工具、人员撤离，由授权人员按程序解除隔离、通知并获准试机。']
+];
+const keys=['给矿量','筛下水','冲程','冲次','床石厚度'];
+const desc=[
+ ['给矿量','看入口是否堆料、料流有没有忽浓忽稀。过大时停留时间可能不够，先稳住粒级、浓度和干矿量。'],
+ ['筛下补水','补水和给矿带水要分开查。过小可能压床，过大可能使细重粒随上层流失。核对各支路的实际流量。'],
+ ['隔膜冲程','一次往复的行程，单位 mm。先核对凸轮或调节机构的允许档位。机械调整由授权机修停机隔离、支撑泄能并验证后按图进行。'],
+ ['冲次','每分钟脉动多少次。太快可能来不及沉降，过慢可能松散次数不够。只用本机允许的调速方式，不能直接把电机转速当冲次。'],
+ ['床石与筛网','床石要与筛孔、入料粒级和密度匹配。厚或紧会妨碍重粒下行，过薄可能让轻粒混入。停机隔离验证后，按本机工艺要求检查、补铺和复测厚度。']
+];
+const base=()=>[2,2,2,2,2],cases=[
+ ['自由练习',base(),'先记住正常床面，再任选一项试调。'],
+ ['来料太多',[4,2,2,2,2],'入料增加后床层堆高。其他条件未变，先把给矿恢复到原来的水平。'],
+ ['筛下水不足',[2,0,2,2,2],'已确认给矿稳定、管路完好，补水调节量偏小。尝试单独恢复补水。'],
+ ['末端跑细矿',[2,4,2,2,2],'已查明筛下水高于稳定记录，细粒尾样恶化。试着先恢复这一项。'],
+ ['冲程过大',[2,2,4,2,2],'检修换档后床层翻动过猛。此处只做虚拟换档，实机必须停机隔离验证。'],
+ ['冲次过快',[2,2,2,4,2],'最近只改过调速设定，颗粒来不及落稳。把冲次与上次合格记录比较。'],
+ ['床石过厚',[2,2,2,2,4],'刚补过床石，床层松不开。动画只做厚度对比，现场检查须停机隔离验证。']
+];
+let labTab=0,stage=0,caseId=0,settings=base(),edited=-1;
+function setLab(i){labTab=i;go(1)}
+function lab(){root.innerHTML=head('调试实操','先对照本机规程，再练习。网页不会控制现场设备。',tabs(['启停步骤','模拟调机','取样核算'],labTab,'setLab'))+'<div id="lab"></div>';[routine,tuning,sampling][labTab]()}
+function routine(){
+ let r=routines[stage];
+ $('lab').innerHTML='<div class="grid"><div>'+(stage===0?levelPanel():player(r[1],-1,stage===4?[1,2,2,2,2]:null,'启停示意'))+'<p class="aside">正常启停示例。若发生人身险情，立即按应急预案避险，不能等正常停车流程走完。</p></div><section class="panel stack"><div class="bar"><h2>'+r[0]+'</h2>'+badge((stage+1)+' / '+routines.length)+'</div><select aria-label="跳到步骤" onchange="runStage(+this.value)">'+routines.map((r,i)=>'<option value="'+i+'" '+(i===stage?'selected':'')+'>'+(i+1)+'　'+r[0]+'</option>').join('')+'</select><h3>'+r[2]+'</h3><p>'+r[3]+'</p><div class="note"><b>通过条件</b><br>'+r[4]+'</div><div class="actions">'+btn('上一步','runStage('+(stage-1)+')','',stage===0?'disabled':'')+btn(stage===7?'去模拟调机':'下一步',stage===7?'setLab(1)':'runStage('+(stage+1)+')','primary')+'</div></section></div>';
+ bind()
+}
+function runStage(i){stage=i;routine();$('lab').scrollIntoView({block:'nearest'})}
+function levelPanel(){return '<section class="player"><div class="bar playerTop"><h3>'+ico('layers')+'机架找平示意</h3>'+tabs(['纵向','横向'],levelSide,'showLevel')+'</div><div class="scene"><svg viewBox="0 0 730 384" width="100%" role="img" aria-label="机架俯视图，量两条长边和两端横梁"><defs><g id="rule"><rect x="-88" y="-16" width="176" height="32" rx="3" fill="#ffc741" stroke="#754314" stroke-width="2"/><rect x="-34" y="-10" width="68" height="20" rx="10" fill="#d5f695" stroke="#755624"/><ellipse rx="14" ry="9" fill="#fff" stroke="#658737"/><path d="M-17 -10v20m34 -20v20" stroke="#416133" stroke-width="2"/></g></defs><g font-size="22" font-weight="600" text-anchor="middle" fill="#17364b"><path d="M118 41H612V207H118Z M365 41v166" stroke="#52778d" stroke-width="23" fill="#d9ebf3"/><path d="'+(levelSide?'M118 41V207 M612 41V207':'M118 41H612 M118 207H612')+'" stroke="#ef8624" stroke-width="14"/><g fill="#102d43"><circle cx="118" cy="41" r="9"/><circle cx="612" cy="41" r="9"/><circle cx="118" cy="207" r="9"/><circle cx="612" cy="207" r="9"/></g><text x="54" y="130">入料端</text><text x="673" y="130">出口端</text><text x="241" y="130">一室</text><text x="486" y="130">二室</text>'+(levelSide?'<use href="#rule" transform="translate(118 124)rotate(90) scale(.8)"/><use href="#rule" transform="translate(612 124)rotate(90) scale(.8)"/>':'<use href="#rule" x="365" y="41"/><use href="#rule" x="365" y="207"/>')+'<text x="365" y="263">'+(levelSide?'横向复测两端横梁':'纵向复测两侧长梁')+'</text><path d="M102 352H626" stroke="#126d75" stroke-width="8"/><path d="M102 294L626 323" stroke="#ec7e27" stroke-width="6" stroke-dasharray="15 6"/><text x="468" y="300" fill="#9b440d">筛面保留设计坡度</text><text x="239" y="342" fill="#006669">机架基准调平</text></g></svg></div><div style="padding:16px"><b>尺放在指定机架基准面。</b> 避开筛网、床石、焊瘤和活动锥斗。上图为俯视测点，下图为侧面关系，坡度示意放大。</div></section>'}
+let levelSide=0;function showLevel(i){levelSide=i;routine()}
+function meters(A,fn,count=5){return A.slice(0,count).map((v,i)=>'<div class="control"><div class="bar"><label>'+keys[i]+'</label>'+btn('−',fn+'('+i+',-1)','','aria-label="减小'+keys[i]+'" '+(!v?'disabled':''))+'<div class="meter">'+[0,1,2,3,4].map(j=>'<i class="'+(j<=v?(j>2?'excess':'on'):'')+'"></i>').join('')+'</div>'+btn('+',fn+'('+i+',1)','','aria-label="增大'+keys[i]+'" '+(v===4?'disabled':''))+'<strong class="value">'+['很低','偏低','基准','偏高','很高'][v]+'</strong></div></div>').join('')}
+function condition(A){
+ let [f,w,a,n,b]=A;
+ if(f>=4)return ['over','入口料层堆高','检查实际给矿量和排矿通道。过负荷会缩短分层时间。'];
+ if(w>=4)return ['loss','末端出现较多黑粒','对照补水记录，分级取末端样。过大的水流可能带走细重矿。'];
+ if(a>=4||w+a>=6||b===0)return ['strong','床面翻混明显','检查脉动和床石是否偏薄。过度翻动会破坏分层。'];
+ if(w===0||a===0||b>=4||a+w-b-f<=-2)return ['weak','床层松不开','查实际补水、给矿量和床层阻力。先恢复最近偏离的一项。'];
+ if(n===4)return ['normal','脉动频繁','观察回落时间，检查颗粒能否落稳。'];
+ if(n===0)return ['normal','脉动间隔较长','核实实际冲次及单位停留时间内松散次数是否足够。'];
+ if(A.every(x=>x===2))return ['normal','已在练习基准','观察两室周期性松开与合拢。实际效果仍须分口取样确认。'];
+ return ['normal','已改变试验条件','先对照床层变化。记录这一项，等工况稳定再复样。']
+}
+function chooseCase(i){caseId=i;settings=cases[i][1].slice();edited=-1;tuning()}
+function tune(i,d){settings[i]=Math.min(4,Math.max(0,settings[i]+d));edited=i;setMeters()}
+function setMeters(){
+ let a=condition(settings);V.scene=a[0];V.ctrl=settings;V.dirty=true;$('meters').innerHTML=meters(settings,'tune');
+ $('feedback').innerHTML='<div class="note '+(a[0]==='normal'?'':'warn')+'"><b>'+a[1]+'</b><br>'+a[2]+'</div>'; $('explain').innerHTML=edited<0?cases[caseId][2]:'<b>'+desc[edited][0]+'</b>　'+desc[edited][1]
+}
+function tuning(){
+ $('lab').innerHTML='<div class="grid"><div>'+player(condition(settings)[0],-1,settings,'床层响应')+'<div id="feedback" style="margin-top:12px" aria-live="polite"></div></div><section class="panel"><div class="bar"><h2>选一个工况</h2>'+btn('恢复本题','chooseCase(caseId)','plain')+'</div><select aria-label="练习工况" onchange="chooseCase(+this.value)">'+cases.map((v,i)=>'<option value="'+i+'" '+(caseId===i?'selected':'')+'>'+v[0]+'</option>').join('')+'</select><div id="meters"></div><p id="explain" class="hint"></p><p class="small">五档仅演示变化方向。机械冲程、床石只在停机隔离并验证后调整。</p><div class="actions">'+btn('回到基准','chooseCase(0)')+btn('换个工况','chooseCase((caseId+1)%cases.length)','primary')+'</div></section></div>'+
+ '<section class="panel" style="margin-top:16px"><h2>调哪一项，先看什么？</h2>'+desc.map(([k,v])=>'<details><summary>'+k+'</summary><p>'+v+'</p></details>').join('')+
+ '<details><summary>粗粒和细粒怎样考虑冲程与冲次？</summary><p>同等条件下，较粗粒、较厚床常从较长冲程、较低冲次的方向做试验。较细粒、较薄床常比较较短冲程和较高冲次。先核实粒度和床层，再由工艺人员安排单变量试验。不同型号、混合粒级和含泥量会改变结果。</p></details></section>';
+ bind();setMeters()
+}
+const streams=['给矿','一室重产物','二室重产物','末端溢流'],defaults=[[10,1],[.3,20],[.5,6],[9.2,.1087]];
+function sampling(){
+ $('lab').innerHTML='<div class="grid"><section class="panel stack"><div class="bar"><h2>查一遍金属去了哪里</h2>'+btn('恢复示例','sampling()','plain')+'</div><p>用同一时段的干矿量和同一元素品位。下表是四股物流的假设数据，锡、钽分开算。</p><div class="fields">'+streams.map((n,i)=>['干量 · 吨','品位 · %'].map((k,j)=>'<label>'+n+' '+k+'<input type="number" inputmode="decimal" min="0" step="any" value="'+defaults[i][j]+'" id="stream'+i+j+'" oninput="calc()"></label>').join('')).join('')+'</div><div class="note" id="calculated" role="status"></div>'+btn('导出本次核算表','calc(true)','primary')+'</section><section class="panel stack"><h2>先取对样，再比较</h2><p>在指定安全取样点，稳定后按规程分时取多个增量，标明机号、时间、流向、粒级。不要只舀最黑的一勺。</p><p>各流金属分配率 = 该流干量 × 品位 ÷（给矿干量 × 给矿品位）× 100%。</p><p>把各流干量、金属量分别相加，与给矿核对。若有筛上排矿、回流、存量变化或漏计产品，先调整边界。</p><p class="hint">本例只算单机分配。溢流送去再选时，这部分仍有机会回收。只有确认为最终尾矿，才能算作最终损失。</p></section></div>';calc()
+}
+function calc(out=false){
+ let a=streams.map((v,i)=>[0,1].map(j=>$('stream'+i+j).valueAsNumber)),r=$('calculated');
+ if(a.some(([m,g])=>![m,g].every(Number.isFinite)||m<0||g<0||g>100)||a[0][0]*a[0][1]<=0){r.textContent='请填完整。给矿干量和品位须大于 0，干量不能为负，品位在 0～100% 之间。';return}
+ let metal=a.map(([m,g])=>m*g*10),b=metal.map(x=>100*x/metal[0]),dm=a.slice(1).reduce((s,v)=>s+v[0],0)-a[0][0],dg=metal.slice(1).reduce((s,v)=>s+v,0)-metal[0];
+ r.innerHTML=streams.map((v,i)=>'<div class="bar"><b>'+v+'</b><span>'+metal[i].toFixed(3)+' kg　'+b[i].toFixed(2)+'%</span></div>').join('')+'<hr>合计产出减给矿<br>干量 '+dm.toFixed(4)+' 吨　金属 '+dg.toFixed(4)+' kg<br>差额请按现场允许偏差复核。';
+ if(out)csv([['物流','干矿量(t)','品位(%)','金属(kg)','分配率(%)'],...streams.map((v,i)=>[v,...a[i],metal[i].toFixed(4),b[i].toFixed(3)]),['产出减给矿',dm,'',dg,'']],'JT5-2_单机分配核算')
+}
+const orderSteps=['清场、确认防护和上下游，获准开机','按程序注水，检查水位与泄漏','有水无矿启动，确认脉动和负荷','少量均匀给矿，稳定后分流取样'];
+const ratings=['能指出机架测量基准，说明筛面设计坡度','能指出急停与隔离点，说明余能控制和验零','能说明注水、无矿试车、给矿和正常停车顺序','能辨认两室床层、排矿口与溢流去向','能按批准方案说明单项试调、取样和复验方法'];
+const category={watch:'看动画判断',urgent:'紧急处置',isolate:'检修安全',method:'现场判断',theory:'分选原理',order:'排列开机步骤',adjust:'模拟调机'};
+const safetyQ=q=>['urgent','isolate'].includes(q.cat);
+let active=load('active',null),records=load('records',[]),current=null,resuming=false;
+let storageOK=save('check',1);
+function mix(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function pickQs(cat,n){return mix(bank.filter(q=>q.cat===cat)).slice(0,n)}
+function newQuestions(){let a=mix([1,2,3])[0];
+ return [...pickQs('watch',4),{cat:'adjust',task:a,ask:['','入料增加后床层堆高。已排除堵塞，供水和冲次正常。只改一项，恢复原稳定工况。','筛下补水调低后床层压紧。供水系统完好，其他条件未改。请恢复原稳定工况。','补水量增大后细重粒随溢流增加。其他条件未变。请用最少的改动恢复原工况。'][a],why:'本题仅有一个因素偏离。把'+(a===1?'给矿量':'筛下水')+'单独恢复至原基准，保留其他设定。实机须在批准范围内小步调整，稳定后复样。'},
+ {cat:'order',ask:'按正常工况，从第一步开始依次点选。',a:orderSteps,why:'先完成防护、清场和许可，再注水查漏，有水无矿试运正常后才给料。'},
+ ...mix([...pickQs('method',1),...pickQs('theory',1),...pickQs('isolate',1),...pickQs('urgent',1)])]
+}
+function initQuestion(q){let arr=q.a?.map((_,i)=>i)??[],perm=mix(arr);if(q.cat==='order'&&perm.join()==='0,1,2,3')perm.reverse();return {...q,perm,ans:null,touched:[]}}
+function startExam(retake=false){
+ let name=retake?current.name:$('person').value.trim(),team=retake?current.team:$('team').value.trim();
+ if(!name){$('person').focus();toast('请填写工号或姓名');return}
+ let q=retake?current.qs.filter(q=>!correct(q)):newQuestions();
+ if(!q.length)return;
+ active={id:Date.now(),name,team,qs:q.map(initQuestion),index:0,practice:retake};current=null;
+ saveExam();go(3)
+}
+function saveExam(){if(!save('active',active)&&storageOK){storageOK=false;toast('浏览器不允许保存，请勿刷新，交卷后立即导出。')}}
+function answered(q){return q.cat==='order'?q.ans?.length===4:q.ans!=null}
+function correct(q){if(!answered(q))return false;if(q.cat==='order')return q.ans.join()==='0,1,2,3';if(q.cat==='adjust')return q.ans.every(n=>n===2)&&q.touched.every(i=>i===(q.task===1?0:1));return q.ans===0}
+function exam(){if(active){showQ();return}if(current){result();return}
+ root.innerHTML=head('现场考试','个人独立作答，交卷后查看解析。',btn(ico('history')+'本机成绩（'+records.length+'）','recordsPage()'))+
+ '<div class="grid examGrid"><section class="panel examHero"><div class="bar"><h2>看得懂，也要会处理</h2>'+ico('exam',33)+'</div><div class="rule"><h3>4 道动画观察题</h3><p class="sub">看床层、给料和出口的变化。可以慢放、暂停，也能单独放大一室或二室。</p></div><div class="rule"><h3>2 道操作题</h3><p class="sub">把异常工况调回原基准，按顺序完成开机流程。</p></div><div class="rule"><h3>4 道判断题</h3><p class="sub">分选原理、取样排障、紧急处置和检修隔离。</p></div><div class="rule"><h3>现场实操另行复核</h3><p class="sub">班长可在成绩页逐项核对并登记。网页成绩仅作培训记录，不能代替上岗授权。</p></div></section>'+
+ '<form class="panel stack" onsubmit="event.preventDefault();startExam()"><div class="bar"><h2>考生登记</h2>'+badge('随机抽题')+'</div><label>工号或姓名<input id="person" maxlength="28" required autocomplete="off" placeholder="建议填写工号"></label><label>班组 / 机号（选填）<input id="team" maxlength="30" autocomplete="off" placeholder="例如 早班 · 2 号机"></label><div class="note"><b>10 题，每题 10 分</b><br>总分达到 80 分，且两道安全题全对才通过。只计用时，不限时长，提交前可修改。</div><button type="submit" class="primary full">'+ico('play',18)+'开始考试</button><p class="small">'+(storageOK?'姓名、进度和成绩只存当前浏览器，同一设备的使用者可以查看。清除浏览器数据或更换设备会丢失记录，请及时导出。':'当前浏览器禁用存储。请勿刷新，交卷后立即导出成绩。')+'</p></form></div>'+
+ banner('请在远离设备运转和通行区域的安全位置答题。考试时隐藏教材和答案，交卷后可查看错题和解析。')
+}
+function duration(ms){return String(Math.floor(ms/60000)).padStart(2,'0')+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')}
+setInterval(()=>{if(active&&$('timer'))$('timer').textContent=duration(Date.now()-active.id)},1000);
+function showQ(){
+ const e=active,i=e.index,q=e.qs[i],n=e.qs.length,ani=q.cat==='watch'||q.cat==='adjust';
+ let ctrl=q.cat==='adjust'?q.ans||cases[q.task][1].slice():null;
+ let content='<section class="panel"><div class="bar">'+badge(category[q.cat],safetyQ(q)?'hot':'')+'<strong>第 '+(i+1)+' / '+n+' 题</strong></div><div class="progress"><i id="examProgress"></i></div><h2 class="examPrompt">'+esc(q.ask)+'</h2><div id="choices"></div><div class="actions">'+btn('上一题','jump('+(i-1)+')','',i===0?'disabled':'')+btn(i===n-1?'检查并交卷':'下一题','advance()','primary','id="advance"')+'</div></section>';
+ root.innerHTML='<div class="title"><div><h2>'+esc(e.name)+' · '+(e.practice?'错题重练':'现场考试')+'</h2><p class="small">已用时 <b id="timer">'+duration(Date.now()-e.id)+'</b>　<span id="counter"></span></p></div>'+btn('退出本场','exitExam()','danger')+'</div>'+
+ (ani?'<div class="grid examGrid examLive"><div>'+player(ctrl?condition(ctrl)[0]:q.scene,-1,ctrl,'观察画面')+'<div class="aside">可暂停、变速或放大单室。动画展示现象，现场原因应结合记录核查。</div></div>'+content+'</div>':'<div class="single">'+content+'</div>')+
+ '<div class="panel single noPrint" style="margin-top:16px"><div class="examIndex" id="qIndex"></div><div class="bar" style="margin-top:9px"><span class="small">绿色为已答，可点题号修改。</span>'+btn('提交试卷','submitCheck()','plain')+'</div></div>';bind();answers();if(ani&&!V.play&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playToggle()
+}
+function answers(){let e=active,q=e.qs[e.index],boxEl=$('choices');
+ if(q.cat==='adjust'){
+  let a=q.ans||cases[q.task][1].slice();V.ctrl=a;V.scene=condition(a)[0];V.dirty=true;
+  boxEl.innerHTML='<p class="context">点击加减键。按最终状态和动过的项目评分，可重置本题。</p>'+meters(a,'adjustExam',2)+btn('重置本题','resetQ()','plain')
+ }else if(q.cat==='order'){
+  let seq=q.ans||[];
+  boxEl.innerHTML='<div class="answers">'+q.perm.map(j=>btn('<span class="num">'+(seq.includes(j)?seq.indexOf(j)+1:'·')+'</span>'+esc(q.a[j]),'choose('+j+')',seq.includes(j)?'sel':'',seq.includes(j)?'disabled':'')).join('')+'</div><div class="bar">'+btn('撤销上一步','undoQ()','plain')+btn('重排','resetQ()','plain')+'</div>'
+ }else{
+  boxEl.innerHTML='<div class="answers">'+q.perm.map((j,k)=>btn('<span class="num">'+'ABC'[k]+'</span>'+esc(q.a[j]),'choose('+j+')',q.ans===j?'sel':'','aria-pressed="'+(q.ans===j)+'"')).join('')+'</div>'
+ }
+ $('qIndex').innerHTML=e.qs.map((x,i)=>btn(i+1,'jump('+i+')',(answered(x)?'sel ':'')+(i===e.index?'now':''))).join('');
+ let n=e.qs.filter(answered).length;$('counter').textContent='已答 '+n+' / '+e.qs.length;$('examProgress').style.width=n*100/e.qs.length+'%';saveExam()
+}
+function choose(i){let q=active.qs[active.index];q.ans=q.cat==='order'?[...(q.ans||[]),i]:i;answers()}
+function adjustExam(i,d){let q=active.qs[active.index];if(!q.ans)q.ans=cases[q.task][1].slice();q.ans[i]+=d;if(!q.touched.includes(i))q.touched.push(i);answers()}
+function resetQ(){let q=active.qs[active.index];q.ans=null;q.touched=[];answers()}
+function undoQ(){let q=active.qs[active.index];q.ans?.pop();answers()}
+function jump(i){active.index=i;showQ();window.scrollTo(0,0)}
+function advance(){if(!answered(active.qs[active.index])){toast('请先完成这道题');return}active.index===active.qs.length-1?submitCheck():jump(active.index+1)}
+function submitCheck(){let i=active.qs.findIndex(q=>!answered(q));if(i>=0){jump(i);toast('第 '+(i+1)+' 题还没有完成');return}
+ box('确认交卷','<p>已完成 '+active.qs.length+' 题。交卷后将公布分数和解析，不能修改本次答案。</p><div class="actions">'+btn('返回检查','closeBox()')+btn('确认交卷','grade()','primary')+'</div>')
+}
+function exitExam(){box('退出本场考试','<p>本场答案会被清除，之前的成绩不受影响。需要稍后继续时，可以直接关闭网页，使用同一浏览器重新打开。</p><div class="actions">'+btn('继续考试','closeBox()','primary')+btn('放弃本场','abandon()','danger')+'</div>')}
+function abandon(){closeBox();active=null;saveExam();backExam()}
+function grade(){
+ closeBox();let e=active;e.end=Date.now();e.right=e.qs.filter(correct).length;e.score=Math.round(100*e.right/e.qs.length);
+ e.safe=e.qs.every(q=>!safetyQ(q)||correct(q));e.ok=e.score>=80&&e.safe;e.checks=ratings.map(()=>false);e.assessor='';
+ current=e;active=null;saveExam();if(!e.practice){records.unshift(e);persist()}go(3)
+}
+function persist(){if(!save('records',records)){storageOK=false;toast('本机保存失败，请立即导出成绩。')}}
+function backExam(){current=null;go(3)}
+function answerLabel(q,right=false){if(q.cat==='adjust'){let a=right?base():q.ans;return ['给矿量','筛下水'].map((v,i)=>v+' '+['很低','偏低','基准','偏高','很高'][a[i]]).join('，')+(right?'，只动一项':'。动过 '+q.touched.map(i=>keys[i]).join('、'))}
+ return q.cat==='order'?(right?orderSteps:q.ans.map(i=>orderSteps[i])).join(' → '):q.a[right?0:q.ans]}
+function practical(e){return e.assessor&&e.checks.every(Boolean)?'已复核通过':e.assessor||e.checks.some(Boolean)?'复核未完成':'待现场复核'}
+function result(){
+ let e=current,pr=e.practice,bad=e.qs.filter(q=>!correct(q)).length;
+ root.innerHTML='<div class="single">'+head(pr?'错题重练结果':'考试成绩','',btn('返回考试首页','backExam()'))+
+ '<section class="panel"><div class="result"><h2>'+esc(e.name)+' '+esc(e.team)+'</h2><div class="big '+(e.ok?'okText':'wrong')+'">'+e.score+' 分</div>'+badge(pr?(bad?'继续复习':'本轮全对'):(e.ok?'网页考试通过':!e.safe?'未通过 · 安全题有误':'未通过 · 需复习'),e.ok?'':'hot')+'<p class="sub">'+stamp(e.end)+'　用时 '+duration(e.end-e.id)+'　答对 '+e.right+' / '+e.qs.length+'</p></div>'+
+ (!pr?'<div class="actions noPrint">'+btn('导出个人成绩','exportGrades([current])')+btn('打印成绩','printResult()')+'</div><div style="margin:16px 0" class="note '+(storageOK?'':'warn')+'">'+(storageOK?'成绩仅在本浏览器保存。':'本机存储不可用，请立即导出。')+'网页通过后仍须现场复核。</div>':'<p class="hint">重练不替换正式考试成绩。</p>')+
+ '<div class="bar"><h2>逐题复盘</h2>'+(bad?btn('重练错题（'+bad+'）','startExam(true)','primary noPrint'):'')+'</div>'+
+ e.qs.map((q,i)=>'<details '+(!correct(q)?'open':'')+'><summary><span class="'+(correct(q)?'okText':'wrong')+'">'+(correct(q)?'答对':'答错')+'</span>　'+(i+1)+'. '+category[q.cat]+'</summary><h3>'+esc(q.ask)+'</h3><p>作答　'+esc(answerLabel(q))+'</p>'+(!correct(q)?'<p class="okText">正确　'+esc(answerLabel(q,true))+'</p>':'')+'<p>'+esc(q.why)+'</p>'+(q.cat==='watch'?btn('回看这段动画','reviewAnim('+i+')','plain noPrint'):'')+'</details>').join('')+'</section>'+
+ (!pr?'<section class="panel" style="margin-top:16px"><div class="bar"><h2>班长现场复核</h2><span id="checkState">'+badge(practical(e))+'</span></div><p class="sub">在安全位置指认和口述，不得为考试制造真实故障。勾选代表现场已验证，复核与答题分别记录。</p>'+ratings.map((s,i)=>'<label class="check"><input id="r'+i+'" type="checkbox" '+(e.checks[i]?'checked':'')+' onchange="reviewSave()">'+s+'</label>').join('')+'<label class="check">复核人<input id="assessor" value="'+esc(e.assessor)+'" style="flex:1;width:100%;height:auto;min-height:42px;margin:0" maxlength="26" placeholder="填写人员代号" oninput="reviewSave()"></label><p class="small">本地登记，无身份验证，请由班长本人复核后再导出。</p></section>':'')+
+ '<div class="actions noPrint" style="margin-top:14px">'+btn('本机成绩','recordsPage()')+btn('下一位考生','backExam()','primary')+'</div></div>'
+}
+function reviewAnim(i){box('动画回放',player(current.qs[i].scene,-1,null,'考题回放')+'<p style="margin-top:10px">'+esc(current.qs[i].why)+'</p>');bind()}
+function reviewSave(){current.checks=ratings.map((_,i)=>$('r'+i).checked);current.assessor=$('assessor').value.trim();current.checkedAt=Date.now();$('checkState').innerHTML=badge(practical(current));persist()}
+function printResult(){let d=[...root.querySelectorAll('details:not([open])')];d.forEach(x=>x.open=true);window.print();d.forEach(x=>x.open=false)}
+function exportGrades(arr=records){
+ if(!arr.length)return;
+ csv([['考试时间','工号或姓名','班组/机号','得分','安全题','网页结果','用时','实操复核','复核人','复核时间',...ratings,'错题及作答'],...arr.map(e=>[stamp(e.end),e.name,e.team,e.score,e.safe?'全对':'有误',e.ok?'通过':'未通过',duration(e.end-e.id),practical(e),e.assessor,e.checkedAt?stamp(e.checkedAt):'',...e.checks.map(x=>x?'已核':'未核'),e.qs.filter(q=>!correct(q)).map(q=>q.ask+'【'+answerLabel(q)+'】').join(' / ')])],'JT5-2_现场考试成绩_'+Date.now())
+}
+function recordsPage(){current=null;window.scrollTo(0,0);
+ root.innerHTML='<div class="single">'+head('本机成绩','仅含此浏览器的正式考试。点击记录查看答卷和复核。',btn('返回考试','backExam()'))+'<section class="panel"><div class="bar"><h3>'+records.length+' 次考试 · '+records.filter(e=>e.ok).length+' 次通过</h3>'+btn('导出全部 CSV','exportGrades()','primary',records.length?'':'disabled')+'</div><div class="records">'+(records.map((e,i)=>btn('<div>'+esc(e.name)+'　'+esc(e.team)+'<small>'+stamp(e.end)+' · '+practical(e)+'</small></div>'+badge(e.score+' 分 · '+(e.ok?'通过':'未通过'),e.ok?'':'hot'),'viewResult('+i+')')).join('')||'<p class="hint">还没有成绩，交卷后可在此查看。</p>')+'</div>'+(records.length?'<div class="row right" style="margin-top:16px">'+btn('清除本机记录','clearDialog()','danger plain')+'</div>':'')+'</section></div>'
+}
+function viewResult(i){current=records[i];go(3)}
+function clearDialog(){box('清除本浏览器的成绩？','<p>将删除本机全部 '+records.length+' 条记录。请先导出留存，删除后无法恢复。</p><div class="actions">'+btn('取消','closeBox()')+btn('确认清除','clearLocal()','dangerBg')+'</div>')}
+function clearLocal(){if(!save('records',[])){closeBox();toast('无法清除浏览器记录');return}records=[];closeBox();recordsPage()}
+$('dialog').addEventListener('close',()=>{$('inside').innerHTML='';bind()});
+go(active?3:0);</script></body></html>
