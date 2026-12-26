@@ -1236,6 +1236,10 @@ function makeJig(T,scene){
     if(Math.abs(x)<.19)y=Math.max(y,high[2]+rrr+.01-.16*(x/.19)**2);
     if(x>1.29)y=Math.max(y,high[3]+rrr+.009-.15*((1.55-x)/.26)**2);
     z+=.012*Math.sin(t*5.9+o.a*tau)*u.open;
+    if(sim.minute&&!h&&age>.13&&Math.abs(x)>.17&&x<1.32){
+     let bed=1.938+Math.min(.115,.00185*t*clamp(p[0]/10,.24,1.45))+.013*lift;
+     y=Math.max(y,Math.min(waterY[k]+.008,bed+.037*o.c));
+    }
     y=Math.min(2.257,Math.max(1.835,y))
    }else if(i<946){
     if(o.a>.78+.085*normal4(p,0)-.065*waterMotion)continue;
@@ -1780,9 +1784,9 @@ function plan6(s){
  let slots=Array(8).fill(0),rate=clamp(12*p[0]/10,2,18);
  function prepare(i,mm,lane,stamp,aa,bb,cc){
   let dest=route4(mm,p),cell=dest===0?2:dest===1?6:lane,k=cell<4?0:1;
-  let rank=dest<0?slots[cell]++:0;
+  let rank=dest<0&&i>=0?slots[cell]++:0;
   let left=ribs6[cell],right=ribs6[cell+1],rad=.014+.0059*Math.sqrt(mm);
-  let stop=left+.077+(right-left-.154)*aa;
+  let margin=rad+.023,stop=left+margin+(right-left-2*margin)*aa;
   if(dest>=0)stop=k?.81:-.715;
   let duration=(1.12+(stop+1.55)*2.26+.55*cc)/velocity;
   return {i,mm,cell,k,rank,dest,stamp,stop,rad,duration,span:(bb-.5)*1.76,cc,done:false,visible:false}
@@ -1808,17 +1812,18 @@ function move6(q,t,s){
  let u=clamp(age/q.duration),x=-2.18+(q.stop+2.18)*u,settle=fade6((age-q.duration+.26)/1.74);
  let k=x<0?0:1,b=s.d[k],l=jPulse(s.ph[k]-.088-.044*q.cc)*b.open;
  let z=q.span*(.598+(Math.max(-1.55,x)+1.55)*.129)*(.27+.73*fade6((x+2.18)/.67));
- let top=Math.max(2.112,m.high[2]+.063,m.high[3]+.052)+wetFlow4(p)*.012;
- let y=top+.032*q.cc+.029*l;
+ let top=(k?Math.max(2.06,m.high[3]+.052):Math.max(2.093,m.high[2]+.073,m.high[3]+.046))+wetFlow4(p)*.012;
+ let y=top-q.rad-.012-.036*q.cc+.021*l+.007*Math.sin(4*t+q.i);
  if(x< -1.55)y=2.24-(x+2.18)*.094+.021*q.cc;
  else{
-  let level=.038*clamp(q.rank/29,0,4.6);
-  let floor=1.909+q.rad+.013*(p[7+q.k]-2)+.006*(p[17+q.k]-2);
-  let yd=floor+level+.014*q.cc+(.021+.012*q.cc)*l;
+  let heap=.7+.28*Math.sin(Math.PI*(q.stop-ribs6[q.cell])/(ribs6[q.cell+1]-ribs6[q.cell]))+.11*Math.sin(4*q.cell+q.cc);
+  let level=.033*clamp(q.rank/29,0,4.5)*heap;
+  let floor=1.899+q.rad+.013*(p[7+q.k]-2)+.006*(p[17+q.k]-2);
+  let yd=floor+level+.008*q.cc+(.014+.012*q.cc)*l;
   y+=(yd-y)*settle;
   for(let j=1;j<8;j++){
    let dx=Math.abs(x-ribs6[j]),h=m.high[j===4?2:j<4?0:1];
-   if(dx<.11)y=Math.max(y,h+q.rad+.012-.14*Math.pow(dx/.11,3))
+   if(dx<.112&&u<1)y=Math.max(y,h+q.rad+.01-.14*Math.pow(dx/.112,3))
   }
  }
  if(q.dest>=0&&age>q.duration+1.45){
@@ -1881,7 +1886,7 @@ function end6(){
 function minute6(){
  if(location.hash!=='#minute')history.replaceState(null,'','#minute');
  back6=sim;sim=newRig();sim.p=back6.p.slice();
- sim.probe=sim.p[2]===20?12:4.5;sim.rate=1;sim.track=true;
+ sim.probe=back6.track&&back6.probe<sim.p[2]&&back6.probe>=Math.max(sim.p[15],sim.p[16])?back6.probe:sim.p[2]===20?12:4.5;sim.rate=1;sim.track=true;
  labelsVisible=false;quiz3=false;modeR=1;rigTouch=matchMedia('(pointer:coarse)').matches?'pan':'rotate';
  plan6(sim);frame6(sim,0);
  root.innerHTML='<section class="min6"><div class="heading6">'+btn('‹ 整机调试','go(4)')+'<h1>筛上积矿 <em>60 秒</em></h1>'+btn('推演条件','info6()')+'</div>'+
@@ -1948,7 +1953,7 @@ function strip6(s){
   c.fillStyle='#abf7ff';c.fillRect(x0,y,end-x0,1.1);
   let r=Math.min(H*.043,W/121),n=Math.round((end-x0)/(r*1.95));
   for(let row=0;row<2;row++)for(let i=0;i<n;i++){
-   let top=yy(1.84+.037*row+.009*Math.sin(i*4)+.009*(s.p[7+k]-2)+(.012+.01*row)*s.d[k].lift);
+   let top=yy(1.84+.046*row+.009*Math.sin(i*4)+.009*(s.p[7+k]-2)+(.012+.01*row)*s.d[k].lift);
    c.beginPath();c.arc(x0+(end-x0)/n*(i+.26+row*.32),top,r,0,2*Math.PI);
    c.fillStyle=['#8b9ba9','#5b7381','#a4b5bf'][i%3];c.fill();
   }
@@ -1981,13 +1986,13 @@ function report6(){
  let state=!q.visible||q.passed?'已透筛':q.x< -1.55?'入料中':q.done?'一室筛上留床':q.phase>.01?'向床层沉降':q.x<0?'一室分层':'二室分层';
  if(q.dest===1&&q.done)state='二室留床';
  set('tag6',q.mm+' mm　·　'+state);$('tag6').classList.toggle('pass6',q.dest>=0);
- let point=t<2?'从空料床开始给矿，筛网上已铺好灰色床石。':t<8?'黑色重粒随脉动下沉。看橙圈停在哪个筛格，浅色轻石继续向出口移动。':t<15?'先到的粗重粒沉入筛上床层，后到的还在分层。过中间隔板的颗粒进入二室。':t<30?'看一室和二室的黑色颗粒。已经沉下的粗重粒随床层松落，仍留在筛网上方。':t<45?'给矿还在继续。前面留下的颗粒没有消失，新落下的重粒使黑色矿层逐渐加厚。':t<60?'比较黑色矿层与红色尾堰的位置。局部积厚会缩小两者的高差，不能只看水面。':'一分钟结束。黑色粗重粒仍在筛上，留床量继续增加。是否已跑尾，要用分级尾样确认。';
+ let point=t<2?'从空料床开始给矿，筛网上已铺好灰色床石。':t<8?'黑色重粒随脉动下沉。看橙圈停在哪个筛格，浅色轻石继续向出口移动。':t<15?'先到的粗重粒沉入筛上床层，后到的还在分层。过中间隔板的颗粒进入二室。':t<30?'看一室和二室的黑色颗粒。已经沉下的粗重粒随床层松落，仍留在筛网上方。':t<45?'给矿还在继续。前面留下的颗粒没有消失，新落下的重粒使黑色矿层逐渐加厚。':t<60?'比较黑色矿层与红色尾堰的位置。局部积厚会缩小两者的高差，不能只看水面。':'一分钟结束。先到的粗重粒仍在床石上，后到的逐渐叠在上面。实际是否跑尾，要看分级尾样。';
  if(q.dest>=0)point=(q.dest===1?'这颗重粒过不了一室筛孔，在二室具备透筛条件。':'这颗重粒小于一室筛孔。')+(q.passed?'蓝圈示例已透筛。':'蓝圈演示一条可能的透筛路径。')+'其余大于两室筛孔的黑粒仍在筛上累积。';
  if(t<2&&q.dest<0)point='从只有床石的筛面开始。看橙圈内的黑色重粒从左侧进入一室。';
  set('msg6',point);set('cwRead6',p[1]+'%');set('water6','入料带水 '+mass4(f.water)+' 吨/时，不含筛下补水');
  set('masses6','干矿 '+mass4(dry,1)+' kg　水 '+mass4(water,1)+' kg');
  let el=$('ratio6'),n=el.value;
- set('kept6',n===''?'未填比例，只演示趋势。每有 1% 的入料干重净留床，此时就多 '+mass4(dry/100,2)+' kg。':n<0||n>100?'请输入 0 至 100 之间的百分数。':'按所填净留床比例估算，累计增加 '+mass4(dry*Number(n)/100,2)+' kg。');
+ set('kept6',n===''?'未填比例，只演示趋势。按干矿量的 1% 净留床举例，此时增加 '+mass4(dry/100,2)+' kg。':n<0||n>100?'请输入 0 至 100 之间的百分数。':'按所填净留床比例估算，累计增加 '+mass4(dry*Number(n)/100,2)+' kg。');
  strip6(s)
 }
 function info6(){
