@@ -95,6 +95,8 @@ button.red5{color:#af3929;border-color:#e7c3bc}
 @media(max-width:360px){.top5{gap:1px}.modes5 button,.cameras5 button,.enter5 button{font-size:.73rem;padding-inline:4px}.steps5 button{font-size:.67rem}.top5 strong{font-size:1rem}}
 
 
+#modes5{scroll-margin-top:12px}#anno5 .an53{color:#ffb7a7} .top5{padding-top:4px}
+
 </style></head>
 <body><header><div class="wrap head">
 <div class="brand"><svg viewBox="0 0 48 48" width="43" height="43" aria-hidden="true"><path d="M4 9h40L24 43Z" fill="none" stroke="#6ce3eb" stroke-width="3.8" stroke-linejoin="round"/><path d="M4 20h10l5-6 6 13 5-7h14" stroke="#fff" stroke-width="3.7" stroke-linejoin="round" fill="none"/></svg>跳汰机实训室</div>
@@ -1870,7 +1872,11 @@ function makeEnd5(T,scene){
  const pathAttr=new T.BufferAttribute(new Float32Array(3*65),3);trail.geometry.setAttribute('position',pathAttr);scene.add(trail);trail.frustumCulled=false;halo.renderOrder=14;core.renderOrder=15;trail.renderOrder=13;
  const ctrGuide=pack(cube,basic(0xff8c72),18);const upper=pack(cube,basic(0xf0c66d),29);
 
- function update(t,id,fine,di,show,cam){
+ const veil=ghost(0xfdad45,.19),veilFrame=ghost(0xbccecf,.15);
+ function update(t,id,fine,di,show,cam,cut=false){
+  slide.material=cut?veil:gate;
+  for(let m of slats)m.material=cut?veilFrame:iron;
+  without[0].material=cut?walls:green;
   let lipY=crest5(id),gap=gate5(id,t),now=t*9,waterY=lipY+.205;
   let zone=flow5(id,t,1.295);
   for(let m of hardware)m.visible=id!==5;
@@ -1950,8 +1956,8 @@ function makeEnd5(T,scene){
   for(let m of [ctrGuide,upper]){m.instanceMatrix.needsUpdate=true;m.visible=show}
   let pos=path5(id,t,fine);core.position.set(...pos);halo.position.copy(core.position);halo.quaternion.copy(cam.quaternion);
   let size=fine?.046:di>6?.086:.066;
-  halo.scale.setScalar(size*1.58);core.scale.setScalar(size);
-  let tone=fine?0x50e5fc:loss&&t>=.731?0xff6a55:0xffc14f;
+  halo.scale.setScalar(Math.max(size*1.58,(cam.right-cam.left)*.0155));core.scale.setScalar(size);
+  let tone=fine?0x50e5fc:loss&&t>=.76?0xff6a55:0xffc14f;
   halo.material.color.setHex(tone);trail.material.color.setHex(tone);
   for(let i=0;i<65;i++){let a=path5(id,Math.max(0,t-(64-i)*.0057),fine);pathAttr.setXYZ(i,...a)}
   pathAttr.needsUpdate=true;
@@ -1992,7 +1998,7 @@ function coarsePage5(){
  '<aside class="side5"><div id="why5"></div><div class="opts5" id="opts5"></div></aside></div>'+
  '<div class="legend5"><div><b>① 筛下细重矿</b>　小于筛孔，有机会透筛。</div><div><b>② 筛上粗精矿</b>　大粒沉底后经专门排口回收。</div><div><b>③ 尾堰溢流</b>　正常以轻石为主，留意黑粒。</div></div>'+
  '<div class="low5"><div><b>末室局部剖面 · 侧闸式示例</b>　黑粒为重矿，黄白粒为轻石，灰粒为床石。金虚线是松散重层上缘，红虚线是堰顶高度。粒径和时间放大示意，不能按颗数估算回收率。<br>切换的是演示工况，整机参数不会被改动。接触排口前须按现场规程停机、隔离能源、泄压并确认安全。</div>'+btn('看动画答题','quick5()','primary')+'</div>';
- mount5();mode5(lab5.i,true);lab5.raf=requestAnimationFrame(tick5)
+ mount5();mode5(lab5.i,!loss);lab5.raf=requestAnimationFrame(tick5)
 }
 
 function pick5(t,call,on){return btn(t,call,on?'on5':'','aria-pressed="'+on+'"')}
@@ -2002,6 +2008,7 @@ function drawMenu5(){
  $('cams5').innerHTML=r.model?['全景','排粗口','尾堰','正剖'].map((s,k)=>pick5(s,'view5('+k+')',r.lens===k)).join('')+pick5('标线','mark5()',r.labels):'当前设备使用二维备用图';
  $('zoom5').innerHTML=r.model?btn(r.pan?'平移':'旋转','dragMode5()')+btn('＋','mag5(1.2)')+btn('−','mag5(.83)'):'';
  $('why5').innerHTML='<div class="tag5 '+(loss?'hot5':'')+'">0'+(i+1)+' / 07　'+q[0]+'</div><h2>'+q[1]+'</h2><p>'+q[2]+'</p><div class="check5"><b>现场怎么确认</b><br>'+q[3]+'</div>';
+ if(r.fine)$('why5').innerHTML='<div class="tag5">透筛对照　/　'+q[0]+'</div><h2>这颗重粒能从筛下走</h2><p>跟着青色圈看。它小于筛孔，在合适的松散和沉降条件下，能穿过床石间隙和筛网，落入筛下斗。</p><div class="check5"><b>再追一颗粗的</b><br>点 4.5 mm 或换成更小的筛孔作对照。卡孔、粒形、床石排列和脉动都会影响真实透筛率。</div>';
  $('opts5').innerHTML='<div><b>混合给料</b>'+[20,6].map(x=>pick5('＜'+x+' mm','change5(0,'+x+')',r.feed===x)).join('')+'</div><div><b>末室筛孔</b>'+[2,2.5].map(x=>pick5(x.toFixed(1)+' mm','change5(1,'+x+')',r.hole===x)).join('')+'</div><div><b>追踪重粒</b>'+(r.feed===20?[1.5,2.25,4.5,12]:[1.5,2.25,4.5]).map(x=>pick5(x+'','change5(2,'+x+')',r.diam===x)).join('')+'</div><div class="note5">'+r.diam+' mm '+(r.fine?'小于筛孔，示范一种成功透筛的路径。':'大于筛孔，完整近球粒无法穿过完好筛孔。')+(r.feed===20?' 20 mm 混合料须先核实机型允许粒度及排粗配置。':'')+'</div>';
  $('steps5').innerHTML=(r.fine?['进入床层','穿过筛孔','进入筛下斗']:q.slice(4)).map((s,k)=>btn((k+1)+'　'+s,'key5('+k+')','','id="key5'+k+'"')).join('');
  $('probe5').textContent=(r.fine?'细重':'粗重')+' '+r.diam+' mm　/　孔 '+r.hole.toFixed(1)+' mm';
@@ -2014,12 +2021,17 @@ function mode5(i,cycle=false){
  drawMenu5()
 }
 function loop5(){let r=lab5;r.cycle=!r.cycle;if(r.cycle)mode5(r.i,true);else drawMenu5()}
+function focusEnd5(){
+ if(!lab5)return;
+ let stage=$('stage5').getBoundingClientRect();
+ if(stage.top<0||stage.bottom>window.innerHeight)$('modes5').scrollIntoView({block:'start',behavior:'instant'})
+}
 function change5(k,v){
  let r=lab5;
  if(!k){r.feed=v;r.diam=v===20?12:4.5}
  if(k===1)r.hole=v;
  if(k===2)r.diam=v;
- r.cycle=false;r.fine=r.diam<r.hole;r.lens=0;r.pose=poses5[0].slice();restart5()
+ r.cycle=false;r.fine=r.diam<r.hole;r.lens=0;r.pose=poses5[0].slice();restart5();focusEnd5()
 }
 function stepHUD5(){
  let r=lab5,t=r.t,i=r.i,q=cases5[i],s=t<.15?-1:t<(r.fine?.46:.48)?0:t<(r.fine?.68:i===5?.8:i===0||i===6?.78:.758)?1:2,loss=!r.fine&&s===2&&i>0&&i<5;
@@ -2087,12 +2099,12 @@ function tick5(now){
  if(w!==r.w||h!==r.h){r.w=w;r.h=h;r.render.setSize(w,h,false)}
  cam.left=-width/2;cam.right=width/2;cam.top=width*h/w/2;cam.bottom=-cam.top;cam.updateProjectionMatrix();
  cam.position.set(x+10*Math.sin(az)*Math.cos(el),y+10*Math.sin(el),z+10*Math.cos(az)*Math.cos(el));cam.lookAt(x,y,z);cam.updateMatrixWorld();
- let o=r.model.update(t,r.i,r.fine,r.diam,r.labels,cam);
+ r.model.update(t,r.i,r.fine,r.diam,r.labels,cam,r.lens===2||r.lens===3);
  r.render.render(r.scene,cam);
  let sig=[r.i,r.labels,...r.pose,w,h].join('_');if(sig===r.sig)return;r.sig=sig;
  let nodes=[[-1.45,-1.76,.26,'① 筛下'],r.i===5?[.35,-.35,1.5,'无排粗口']:[.35,-1.33,2.36,'② 排粗'],[2.65,-1.44,.66,'③ 溢流']];
  if(r.lens===1)nodes.push([.365,1.68,1.04,r.i===5?'封闭侧壁':r.i===1?'出口不通':'筛上闸门']);
- if(r.lens===2)nodes.push([1.9,crest5(r.i)+.39,.18,'堰顶高度']);
+ if(r.lens===2||r.lens===3)nodes.push([1.98,crest5(r.i)+.39,.18,'堰顶高度']);
  $('anno5').innerHTML=r.labels?nodes.map(([a,b,d,l],j)=>{
   let v=new THREE.Vector3(a,b,d).project(cam),u=w*(1+v.x)*.5,k=h*(1-v.y)*.5;
   return u<30||u>w-26||k<10||k>h-3?'':'<span class="an5'+j+'" style="left:'+u+'px;top:'+Math.min(h-14,k)+'px">'+l+'</span>'
@@ -2112,14 +2124,15 @@ const checkItems5=[
  [3,'先沉底又被反复抛起的黑粒越堰，优先考虑什么？',['翻床过猛或局部水流异常','重矿一定还留在床内','排粗过量导致夹石'],'观察黑粒被抛起的时刻，再核对冲程、冲次、补水和床石状态。'],
  [4,'重层没有明显堆高，为什么也能看见黑粒翻过尾堰？',['堰顶偏低或局部磨损，松散重层接近堰顶','只有堵口才会跑尾','筛上重粒一定会过堰'],'核对堰板左右高度、磨损和松散重层上缘，按现场图纸和试验判断。'],
  [5,'没有独立排粗口的画面里，粗重矿留在床中。应该怎样记？',['暂存，核实清床、其他排料路线和各产品取样','全部计作精矿','全部计作最终尾矿'],'床层存量不能直接记为回收或损失。还要查溢流后是否有下一段回收。'],
- [6,'排粗口排量增大，粗精矿夹杂大量浅色石粒。说明什么？',['可能排得过多，轻石也被带出','排量大必然代表金属回收好','说明筛孔太小，必须扩大'],'比较粗精矿品位和尾样，单凭排量不能判断回收。']
+ [6,'排粗口排量增大，粗精矿夹杂大量浅色石粒。说明什么？',['可能排得过多，轻石也被带出','排量大必然代表金属回收好','说明筛孔太小，必须扩大'],'比较粗精矿品位和尾样，单凭排量不能判断回收。'],
+ [7,'小于筛孔的重粒是否一定能进筛下精矿？',['只具备尺寸条件，还取决于分层、床石间隙和停留时间','全部都会穿过筛网','一定跟着溢流出去'],'青色跟踪圈只是成功透筛的一个例子。实物还要检查粒形、堵孔和产品分级化验。']
 ];
 if(typeof bank!=='undefined')for(let [,ask,a,why] of checkItems5)bank.push({cat:'theory',scene:'normal',ask,a,why});
 function quick5(){
- let r=lab5,k=checkItems5.findIndex(a=>a[0]===r.i);if(k<0||r.fine)k=0;
- if(r.fine||checkItems5[k][0]!==r.i)mode5(checkItems5[k][0]);
+ let r=lab5,k=r.fine?7:checkItems5.findIndex(a=>a[0]===r.i);if(k<0)k=0;
+ if(!r.fine&&checkItems5[k][0]!==r.i)mode5(checkItems5[k][0]);
  key5(2);let [,title,opts]=checkItems5[k],s=Math.floor(Math.random()*3);
- box('观察题 · '+cases5[r.i][0],'<h3>'+title+'</h3><div class="ask5">'+[0,1,2].map(i=>btn(opts[(i+s)%3],'answer5('+k+','+((i+s)%3)+')')).join('')+'</div><p id="result5"></p>'+btn('返回动画','closeBox()')+' '+btn('看下一种','closeBox();mode5('+checkItems5[(k+1)%checkItems5.length][0]+')','primary'))
+ box('观察题 · '+(r.fine?'透筛对照':cases5[r.i][0]),'<h3>'+title+'</h3><div class="ask5">'+[0,1,2].map(i=>btn(opts[(i+s)%3],'answer5('+k+','+((i+s)%3)+')')).join('')+'</div><p id="result5"></p>'+btn('返回动画','closeBox();focusEnd5()')+' '+btn('看下一种','closeBox();mode5('+checkItems5[k>=6?0:k+1][0]+');focusEnd5()','primary'))
 }
 function answer5(k,a){$('result5').textContent=(a?'再看一遍。':'答对了。')+checkItems5[k][3]}
 function info5(){
