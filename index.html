@@ -224,6 +224,8 @@ h1,h2,.records button div,.result{overflow-wrap:anywhere}.title>div:first-child{
 .enter8{font-size:12px;padding:9px;gap:6px}.enter8 button{font-size:13px}
 }
 @media(max-width:365px){.lab8 .head8 em{display:none}.lab8 .ribbon8 button{padding:4px}.lab8 td,.lab8 th{font-size:10px}.lab8 .linebuttons8 button{padding:4px}}
+.lab8 .sensitive8{font-size:12px;margin:8px 1px;color:#875121}.lab8 .probebar8{display:flex;gap:5px;align-items:center}
+@media(max-width:620px){.lab8 .track8{flex-wrap:wrap;justify-content:space-between;gap:6px}.lab8 .probebar8{margin-left:auto}.lab8 .probebar8 button{padding:4px 8px}.lab8 .track8 b{min-width:145px}}
 
 </style></head>
 <body><header><div class="wrap head">
@@ -2917,12 +2919,12 @@ function page8(){
     <div class="ribbon8"><div class="pills8" id="poses8">${['全槽','一室','二室','斜看','俯视'].map((s,i)=>`<button onclick="pose8(${i})" aria-pressed="${i===0}">${s}</button>`).join('')}</div><button onclick="help8()">原理与局限</button></div>
     <div class="stage8" id="stage8"></div>
     <div class="legend8"><span><i></i>重矿</span><span><i></i>脉石</span><label><input type="checkbox" id="beds8" checked onchange="show8()">灰色床石</label><label><input type="checkbox" id="water8" checked onchange="show8()">水流箭头</label><label><input type="checkbox" id="heavy8" onchange="show8()">隐藏脉石</label></div>
-    <div class="track8"><b id="pick8">点击任一颗粒追踪</b><button onclick="probe8()">换一颗重矿</button></div>
+    <div class="track8"><b id="pick8">点击任一颗粒追踪</b><div class="probebar8"><button onclick="narrow8()">追踪 2.25 mm</button><button onclick="probe8()">换重矿</button></div></div>
     <div class="controls8"><button class="primary" id="play8" onclick="play8()">暂停</button><b id="time8">0.0 s</b><input id="scrub8" type="range" aria-label="回放时间" min="0" max="900" value="0" step="1" oninput="seek8(+this.value)"><select aria-label="播放速度" id="speed8"><option>0.25×</option><option selected>0.5×</option><option>1×</option><option>2×</option><option>4×</option><option>8×</option></select></div>
     <div class="ticks8"><span id="progress8">正在建立水流网格…</span>${[0,15,30,45,60].map(t=>`<button onclick="seek8(${t*15})">${t} 秒</button>`).join('')}</div>
     <div class="line8"><i id="fill8"></i></div>
     <div id="stats8"></div>
-    <div class="exit8" id="exit8"></div>
+    <div class="exit8" id="exit8"></div><p class="sensitive8">越堰颗数对时间步和运行环境敏感。强流低堰试算在两种环境中分别为 1 和 2 颗，不能据此计算现场跑矿率。</p>
     <div class="linebuttons8"><button onclick="diagnose8()">检查数值误差</button><button onclick="save8()">导出明细</button><button onclick="openAudit7(3)">现场验证</button></div>
     <div class="report8" id="compare8"></div><details class="evidence8"><summary>为什么不能用越堰颗数估算跑矿率？</summary><p>同一强流低堰算例，固定入料序列、同样 60 秒。本版离线复算时，颗粒步长 1/900 秒得到 1 颗重矿越堰，改为 1/1800 秒后得到 4 颗。两组均有 2.25 mm 重矿越过尾堰。流体步长同步减半，结果仍对离散步长敏感，单次颗数不能当成稳定预测。不同运行环境也可能产生差异。</p><p>实机验证须按粒级对入料、两室筛下、末端溢流与床内存量分别取样衡算。下游如有再选，还要单独核查最终尾样。</p></details>
    </article>
@@ -2938,7 +2940,7 @@ function page8(){
    </aside>
   </div>
  </section>`;
- start8(config8||settings8())
+ inputs8(config8||settings8());start8(config8||settings8())
 }
 function start8(c){
  const old=lab8,previous=old?.frames.length===901?{rows:old.frames.map(f=>f.summary),c:old.c}:old?.prev;
@@ -2946,6 +2948,7 @@ function start8(c){
  const s=lab8={frames:[],events:[],prev:previous,c:{...c},playing:true,cursor:0,i:0,last:-1,mark:0,dirty:true,wanted:-1,pose:0,rate:c.steps||900,raf:0,exitList:[],pid:0,clock:performance.now()};
  $('stage8').innerHTML='<canvas id="canvas8" aria-label="三维颗粒与双室水流"></canvas>';
  $('poses8').hidden=false;
+ if(old){$('beds8').checked=true;$('heavy8').checked=false;window.scrollTo(0,0)}
  try{s.scene=view8($('canvas8'),c)}catch(e){
   $('stage8').innerHTML='<canvas id="canvas8" aria-label="剖面颗粒与双室水流"></canvas><small>平面显示</small>';
   s.scene=flat8($('canvas8'),c);$('poses8').hidden=true
@@ -3004,6 +3007,18 @@ function seek8(i){
  let s=lab8;s.playing=false;s.wanted=i>=s.frames.length&&!s.failed?i:-1;
  s.cursor=Math.max(0,Math.min(i,s.frames.length-1));$('play8').textContent=i===900?'重播':'播放';s.dirty=true
 }
+function narrow8(){
+ const s=lab8,f=s.frames[s.i];if(!f)return;
+ let ids=[];for(let k=0;k<f.b.length;k+=6)if(f.b[k+5]===2&&f.b[k+4]===2.25)ids.push(f.b[k]);
+ let id=ids[(ids.indexOf(s.mark)+1)%ids.length]??25;
+ if(!ids.length&&s.i>0){
+  let frame=s.frames.findIndex(o=>{for(let k=0;k<o.b.length;k+=6)if(o.b[k]===id)return true;return false});
+  if(frame>=0){seek8(frame);play8()}
+  else if(!s.playing)play8()
+ }
+ if(s.i===0&&!s.playing)play8();
+ s.mark=id;pose8(0);show8()
+}
 function probe8(){
  const s=lab8,b=s.frames[s.i]?.b;if(!b)return;
  let ids=[];for(let k=0;k<b.length;k+=6)if(b[k+5]===2)ids.push(b[k]);
@@ -3029,14 +3044,14 @@ function table8(head,rows){
 function follow8(i){
  let s=lab8,e=s.exitList[i];if(!e)return;
  s.mark=e[0];$('heavy8').checked=true;$('beds8').checked=false;$('speed8').value='0.5×';
- seek8(Math.max(0,Math.floor(15*(e[4]-2))));pose8(2);play8()
+ seek8(Math.max(0,Math.floor(15*(e[4]-2))));pose8(2);window.scrollTo(0,0);play8()
 }
 function show8(){
  let s=lab8,f=s.frames[s.i];if(!f)return;
  let b=f.b,g=f.summary.bins,t=f.t,c=s.c,mm=Math.max(c.a,c.b),k=s.mark;
  let options={mark:k,water:$('water8').checked,beds:$('beds8').checked,heavy:$('heavy8').checked};
  s.scene.draw(f,options);
- let loc='等待进槽',id=k<0?'床石 '+(-k-1):'编号 '+(k+1);
+ let loc=k===25?'2.25 mm 重矿 · 等待进槽':'等待进槽',id=k<0?'床石 '+(-k-1):'编号 '+(k+1);
  for(let i=0;i<b.length;i+=6)if(b[i]===k){
    loc=types8[b[i+5]]+' '+ (+b[i+4].toFixed(3))+' mm　'+(b[i+1]<.18?'一室':'二室')+' · 距筛 '+(b[i+2]*1000).toFixed(1)+' mm';break
  }
@@ -3069,7 +3084,7 @@ function proof8(){
  let lab=physics8({...settings8(),empty:true}),sum=0;
  let rows=[[.645,2680,.0971],[1.2,2641,.1809],[1.94,2507,.2611],[2.98,2509,.3570],[4.9,2541,.4840]].map(([d,r,w])=>{
  let a=lab.sphere(d,r),e=(a/w-1)*100;sum+=Math.abs(e);return [d,r,w.toFixed(4),a.toFixed(4),(e>0?'+':'')+e.toFixed(2)+'%']});
- box('单粒沉降 · 外部实测对照',`<div class="lab8 dialog8"><h3>5 颗玻璃球，平均绝对相对误差 ${(sum/5).toFixed(2)}%</h3><p>只验证静水中孤立球的阻力近似。这个数不能代表整床或 JT5-2 的预测误差。</p>`+table8(['直径','密度','实测','本次算值','相对偏差'],rows)+`<p>直径用 mm，密度用 kg/m³，终端沉速用 m/s。200 mm 直管内近似直落，实测来自 Arsenijević 等（2010）第 3.1 节，密度取表 2。取水密度 1,000 kg/m³，按表 2 反推运动黏度约 1.103 × 10⁻⁶ m²/s。</p><p>使用实验槽同一球形阻力函数，孤粒孔隙率取 1，静水中从静止积分 3 秒。物理复核页另有 Ferguson–Church 单粒沉速公式，二者的阻力假设不同。</p><a href="https://doi.org/10.1016/j.powtec.2010.05.013" target="_blank" rel="noopener">查看实验论文 ↗</a></div>`)
+ box('单粒沉降 · 外部实测对照',`<div class="lab8 dialog8"><h3>5 组玻璃球，平均绝对相对误差 ${(sum/5).toFixed(2)}%</h3><p>只验证静水中孤立球的阻力近似。这个数不能代表整床或 JT5-2 的预测误差。</p>`+table8(['直径','密度','实测','本次算值','相对偏差'],rows)+`<p>直径用 mm，密度用 kg/m³，终端沉速用 m/s。200 mm 直管内近似直落，实测来自 Arsenijević 等（2010）第 3.1 节，密度取表 2。取水密度 1,000 kg/m³，按表 2 反推运动黏度约 1.103 × 10⁻⁶ m²/s。</p><p>使用实验槽同一球形阻力函数，孤粒孔隙率取 1，静水中从静止积分 3 秒。物理复核页另有 Ferguson–Church 单粒沉速公式，二者的阻力假设不同。</p><a href="https://doi.org/10.1016/j.powtec.2010.05.013" target="_blank" rel="noopener">查看实验论文 ↗</a></div>`)
 }
 function help8(){
  box('计算方法与适用边界',`<div class="lab8 dialog8"><h3>这个实验能说明什么？</h3><p>在同一条窄槽里改变一个条件，比较运动轨迹与不同出口的颗数。点颗粒可查看其中心距筛高度。手机单指平移，双指旋转与捏合，电脑拖动旋转，滚轮缩放。点全槽复位。</p>
